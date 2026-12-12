@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Клиника диагностики и лечения на Измайлова — Пенза</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .pill-active {
+      background-color: #0f766e;
+      color: #ffffff;
+      border-color: #0f766e;
+    }
+
+    /* Версия для слабовидящих (ГОСТ Р 52872) */
+    html.a11y-lg { font-size: 115%; }
+    html.a11y-xl { font-size: 130%; }
+
+    body.a11y-bw {
+      filter: grayscale(100%);
+      background: #ffffff !important;
+      color: #000000 !important;
+    }
+    body.a11y-bw * {
+      border-color: #000000 !important;
+      box-shadow: none !important;
+    }
+
+    body.a11y-dark {
+      background: #000000 !important;
+      color: #ffffff !important;
+    }
+    body.a11y-dark header,
+    body.a11y-dark section,
+    body.a11y-dark footer,
+    body.a11y-dark .a11y-surface {
+      background: #000000 !important;
+      color: #ffffff !important;
+      border-color: #ffffff !important;
+    }
+    body.a11y-dark p,
+    body.a11y-dark span,
+    body.a11y-dark div,
+    body.a11y-dark h1,
+    body.a11y-dark h2,
+    body.a11y-dark h3,
+    body.a11y-dark a {
+      color: #ffffff !important;
+    }
+
+    body.a11y-blue {
+      background: #063462 !important;
+      color: #9dd1ff !important;
+    }
+    body.a11y-blue header,
+    body.a11y-blue section,
+    body.a11y-blue footer,
+    body.a11y-blue .a11y-surface {
+      background: #063462 !important;
+      color: #9dd1ff !important;
+      border-color: #9dd1ff !important;
+    }
+    body.a11y-blue p,
+    body.a11y-blue span,
+    body.a11y-blue div,
+    body.a11y-blue h1,
+    body.a11y-blue h2,
+    body.a11y-blue h3,
+    body.a11y-blue a {
+      color: #9dd1ff !important;
+    }
+  </style>
+</head>
+<body class="antialiased pb-20 md:pb-0">
+
+  <!-- Панель версии для слабовидящих (скрыта по умолчанию) -->
+  <div id="a11y-bar" class="hidden bg-slate-900 text-white border-b border-slate-700 px-4 py-3 text-xs">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-semibold text-slate-300">Размер шрифта:</span>
+        <button type="button" data-a11y-size="normal" class="px-2.5 py-1 rounded border border-slate-500 hover:bg-slate-700">А</button>
+        <button type="button" data-a11y-size="lg" class="px-2.5 py-1 rounded border border-slate-500 hover:bg-slate-700 font-semibold">А+</button>
+        <button type="button" data-a11y-size="xl" class="px-2.5 py-1 rounded border border-slate-500 hover:bg-slate-700 font-bold">А++</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-semibold text-slate-300">Цветовая схема:</span>
+        <button type="button" data-a11y-theme="default" class="px-2.5 py-1 rounded bg-white text-slate-900 font-medium">Обычная</button>
+        <button type="button" data-a11y-theme="bw" class="px-2.5 py-1 rounded bg-slate-200 text-black font-medium">Ч/Б</button>
+        <button type="button" data-a11y-theme="dark" class="px-2.5 py-1 rounded bg-black text-white border border-white font-medium">Тёмная</button>
+        <button type="button" data-a11y-theme="blue" class="px-2.5 py-1 rounded bg-blue-950 text-sky-200 border border-sky-300 font-medium">Синяя</button>
+      </div>
+      <button id="btn-a11y-close" type="button" class="px-3 py-1 rounded bg-teal-600 hover:bg-teal-500 text-white font-semibold">
+        Обычная версия сайта
+      </button>
+    </div>
+  </div>
+
+  <!-- Верхняя информационная полоса -->
+  <div class="bg-teal-900 text-teal-50 text-xs">
+    <div class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="inline-flex items-center gap-1.5">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-teal-300"></i>
+          г. Пенза, ул. Измайлова, стр. 71
+        </span>
+        <span class="hidden sm:inline-flex items-center gap-1.5">
+          <i data-lucide="clock" class="w-3.5 h-3.5 text-teal-300"></i>
+          Пн–Пт 9:00–20:00, Сб–Вс 9:00–18:00 · Стационар 24/7
+        </span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="btn-copy-phone" type="button" class="inline-flex items-center gap-1.5 font-semibold text-white hover:text-teal-200 transition">
+          <i data-lucide="phone" class="w-3.5 h-3.5 text-teal-300"></i>
+          <span>+7 (8412) 23-47-73</span>
+          <i data-lucide="copy" class="w-3 h-3 opacity-75"></i>
+        </button>
+        <button id="btn-a11y-toggle" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-teal-800 hover:bg-teal-700 text-white font-medium transition">
+          <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Версия для слабовидящих</span>
+          <span class="sm:hidden">Слабовидящим</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Главная шапка -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-teal-700 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="stethoscope" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm sm:text-base font-extrabold text-slate-900 truncate leading-tight">КДЛ на Измайлова</div>
+          <div class="text-[11px] text-slate-500 truncate">Клиника диагностики и лечения · Пенза</div>
+        </div>
+      </a>
+
+      <!-- Навигация (десктоп) -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#services" class="hover:text-teal-700 transition">Услуги</a>
+        <a href="#doctors" class="hover:text-teal-700 transition">Врачи</a>
+        <a href="#oms" class="hover:text-teal-700 transition">ОМС</a>
+        <a href="#legal" class="hover:text-teal-700 transition">Потребителям</a>
+        <a href="#contacts" class="hover:text-teal-700 transition">Контакты</a>
+      </nav>
+
+      <!-- Действия -->
+      <div class="flex items-center gap-2">
+        <button id="btn-my-bookings" type="button"
+          class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs sm:text-sm font-semibold hover:border-teal-300 hover:text-teal-800 transition">
+          <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Заявки</span>
+          <span id="bookings-badge" class="hidden min-w-5 h-5 px-1 rounded-full bg-teal-700 text-white text-[11px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <button id="btn-header-book" type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold shadow-sm transition">
+          <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+          <span>Записаться</span>
+        </button>
+
+        <button id="btn-mobile-menu" type="button" aria-label="Меню"
+          class="lg:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобильное меню -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#services" class="block py-2 text-slate-700 hover:text-teal-700 mobile-nav-link">Направления и услуги</a>
+      <a href="#doctors" class="block py-2 text-slate-700 hover:text-teal-700 mobile-nav-link">Специалисты клиники</a>
+      <a href="#oms" class="block py-2 text-slate-700 hover:text-teal-700 mobile-nav-link">Приём по полису ОМС</a>
+      <a href="#legal" class="block py-2 text-slate-700 hover:text-teal-700 mobile-nav-link">Потребителям и лицензия</a>
+      <a href="#contacts" class="block py-2 text-slate-700 hover:text-teal-700 mobile-nav-link">Контакты и график</a>
+    </div>
+  </header>
+
+  <!-- Toast уведомление -->
+  <div id="toast" class="hidden fixed top-5 right-5 z-50 max-w-xs bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400 shrink-0"></i>
+    <span id="toast-text"></span>
+  </div>
+
+  <!-- HERO -->
+  <section id="top" class="bg-gradient-to-b from-teal-50/80 via-white to-slate-50 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-10 sm:py-16 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100/80 text-teal-900 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-teal-600"></span>
+          Работаем без выходных · Круглосуточный стационар
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+          Диагностика, поликлиника и <span class="text-teal-700">умная хирургия</span> в Пензе
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+          Клиника с крупнейшим частным хирургическим стационаром в Пензе. От анализов за 2 часа и КТ по полису ОМС до высокотехнологичных операций и отделения химиотерапии.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <button id="btn-hero-book" type="button"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold shadow-sm transition">
+            <i data-lucide="calendar-check" class="w-4 h-4"></i>
+            <span>Записаться онлайн</span>
+          </button>
+          <a href="#doctors"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-slate-200 hover:border-teal-300 text-slate-800 text-sm font-semibold transition">
+            <i data-lucide="users" class="w-4 h-4 text-teal-700"></i>
+            <span>Выбрать врача</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Карточка ключевых фактов (100% реальные данные клиники) -->
+      <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+        <div class="a11y-surface bg-white border border-slate-200 rounded-2xl p-4 space-y-1.5 shadow-xs">
+          <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+            <i data-lucide="activity" class="w-5 h-5"></i>
+          </div>
+          <div class="text-xl font-extrabold text-slate-900">4 000+</div>
+          <div class="text-xs text-slate-500 leading-snug">операций ежегодно в собственном стационаре</div>
+        </div>
+        <div class="a11y-surface bg-white border border-slate-200 rounded-2xl p-4 space-y-1.5 shadow-xs">
+          <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+            <i data-lucide="flask-conical" class="w-5 h-5"></i>
+          </div>
+          <div class="text-xl font-extrabold text-slate-900">2 часа</div>
+          <div class="text-xs text-slate-500 leading-snug">готовность анализов в собственной лаборатории</div>
+        </div>
+        <div class="a11y-surface bg-white border border-slate-200 rounded-2xl p-4 space-y-1.5 shadow-xs">
+          <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div class="text-xl font-extrabold text-slate-900">ОМС</div>
+          <div class="text-xs text-slate-500 leading-snug">КТ, рентген и хирургия по полису ОМС</div>
+        </div>
+        <div class="a11y-surface bg-white border border-slate-200 rounded-2xl p-4 space-y-1.5 shadow-xs">
+          <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+            <i data-lucide="clock-3" class="w-5 h-5"></i>
+          </div>
+          <div class="text-xl font-extrabold text-slate-900">24 / 7</div>
+          <div class="text-xs text-slate-500 leading-snug">круглосуточный стационар, ФГДС в выходные</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- НАПРАВЛЕНИЯ И УСЛУГИ -->
+  <section id="services" class="max-w-6xl mx-auto px-4 py-12 space-y-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">11 отделений клиники</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Направления и услуги</h2>
+      </div>
+      <div class="relative w-full md:w-80">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input id="service-search" type="search" placeholder="Поиск услуги: КТ, УЗИ, ЛОР, Fotona..."
+          class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/15" />
+      </div>
+    </div>
+
+    <div id="service-filter-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+    <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </section>
+
+  <!-- ВРАЧИ КЛИНИКИ -->
+  <section id="doctors" class="bg-white border-y border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-12 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Специалисты КДЛ на Измайлова</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Выберите врача для записи</h2>
+        </div>
+        <div class="relative w-full md:w-80">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="doctor-search" type="search" placeholder="Фамилия врача, специальность, кабинет..."
+            class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/15" />
+        </div>
+      </div>
+
+      <div id="doctor-filter-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+      <div class="text-xs text-slate-500" id="doctors-counter">Показано специалистов: 53</div>
+
+      <div id="doctors-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- ОМС И ДИАГНОСТИКА -->
+  <section id="oms" class="max-w-6xl mx-auto px-4 py-12">
+    <div class="bg-teal-900 text-white rounded-3xl p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <span class="inline-block px-3 py-1 rounded-full bg-teal-800 text-teal-200 text-xs font-semibold">
+          Бесплатно по полису ОМС
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+          Компьютерная томография, рентген и хирургия по ОМС
+        </h2>
+        <p class="text-sm text-teal-100 leading-relaxed">
+          Пройдите современную диагностику и оперативное лечение в КДЛ на Измайлова по программе обязательного медицинского страхования без длительных очередей.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <button id="btn-oms-book" type="button"
+            class="px-5 py-3 rounded-xl bg-white text-teal-900 font-semibold text-sm hover:bg-teal-50 transition">
+            Оставить заявку по ОМС
+          </button>
+          <a href="#legal"
+            class="px-5 py-3 rounded-xl border border-teal-600 text-white font-semibold text-sm hover:bg-teal-800 transition">
+            Документы и лицензия
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-teal-800/70 border border-teal-700 rounded-2xl p-5 space-y-3 text-sm">
+        <div class="font-bold text-white flex items-center gap-2">
+          <i data-lucide="file-check-2" class="w-4 h-4 text-teal-300"></i>
+          Что взять с собой по ОМС:
+        </div>
+        <ul class="space-y-2 text-xs text-teal-100">
+          <li class="flex items-start gap-2"><span class="text-teal-300 font-bold">1.</span> Паспорт гражданина РФ</li>
+          <li class="flex items-start gap-2"><span class="text-teal-300 font-bold">2.</span> Действующий полис ОМС и СНИЛС</li>
+          <li class="flex items-start gap-2"><span class="text-teal-300 font-bold">3.</span> Направление по форме 057/у-04</li>
+          <li class="flex items-start gap-2"><span class="text-teal-300 font-bold">4.</span> Прошлые выписки и анализы (для КТ с контрастом — креатинин)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ОПЛАТА, СТРАХОВЫЕ КОМПАНИИ ОМС И НОВОСТИ КЛИНИКИ -->
+  <section id="news" class="max-w-6xl mx-auto px-4 pb-12 space-y-10">
+    <!-- Способы оплаты и страховые компании ОМС -->
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="a11y-surface bg-white border border-slate-200 rounded-2xl p-6 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Оплата услуг</span>
+        <h3 class="text-lg font-extrabold text-slate-900">Способы оплаты в клинике</h3>
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="bg-slate-50 border border-slate-100 rounded-xl p-3">
+            <div class="font-bold text-slate-900">Банковские карты</div>
+            <div class="text-slate-500 mt-0.5">Оплата картой на стойке администратора</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-100 rounded-xl p-3">
+            <div class="font-bold text-slate-900">Наличный расчёт</div>
+            <div class="text-slate-500 mt-0.5">Выдача всех платёжных документов</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-100 rounded-xl p-3">
+            <div class="font-bold text-slate-900">Полисы ОМС</div>
+            <div class="text-slate-500 mt-0.5">По направлению № 057/у-04</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-100 rounded-xl p-3">
+            <div class="font-bold text-slate-900">Безналичный расчёт</div>
+            <div class="text-slate-500 mt-0.5">Оплата для юридических лиц</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="a11y-surface bg-white border border-slate-200 rounded-2xl p-6 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Партнёры по ОМС</span>
+        <h3 class="text-lg font-extrabold text-slate-900">Страховые компании</h3>
+        <div class="space-y-2.5 text-xs">
+          <div class="bg-teal-50/60 border border-teal-100 rounded-xl p-3.5">
+            <div class="font-bold text-slate-900">Филиал ООО «Капитал МС» в Пензенской области</div>
+            <div class="text-slate-600 mt-0.5">440008, г. Пенза, ул. Шевченко, д. 5</div>
+            <div class="text-teal-800 font-semibold mt-0.5">+7 (8412) 46-11-61, 46-11-64</div>
+          </div>
+          <div class="bg-teal-50/60 border border-teal-100 rounded-xl p-3.5">
+            <div class="font-bold text-slate-900">Страховая компания МАКС-М</div>
+            <div class="text-slate-600 mt-0.5">г. Пенза, ул. Кирова, д. 42</div>
+            <div class="text-teal-800 font-semibold mt-0.5">8 (8412) 52-35-06, 66-05-66, 66-05-55</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- События и новости клиники -->
+    <div class="space-y-4">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Блог и объявления</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-1">События и новости клиники</h2>
+        </div>
+        <a href="https://izmailov-clinic.ru/blog" target="_blank" rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:underline">
+          Все статьи врачей <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+      <div class="grid md:grid-cols-3 gap-4">
+        <article class="a11y-surface bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <span class="text-[11px] font-semibold text-teal-700">01 июля 2026</span>
+            <h3 class="text-sm font-bold text-slate-900 leading-snug">ФГДС и колоноскопия в выходные дни</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Эндоскопические исследования желудка и кишечника теперь доступны в субботу и воскресенье — удобно без отрыва от работы.</p>
+          </div>
+          <button type="button" data-quick-book="ФГДС / колоноскопия в выходные" class="text-left text-xs font-semibold text-teal-700 hover:underline">Записаться →</button>
+        </article>
+        <article class="a11y-surface bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <span class="text-[11px] font-semibold text-teal-700">26 июня 2026</span>
+            <h3 class="text-sm font-bold text-slate-900 leading-snug">Важно для пациентов по полису ОМС</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Хирургическое лечение по ОМС проводится при наличии направления по форме № 057/у-04 с подписью лечащего врача и печатью поликлиники.</p>
+          </div>
+          <button type="button" data-quick-book="Операция по полису ОМС (057/у-04)" class="text-left text-xs font-semibold text-teal-700 hover:underline">Уточнить по ОМС →</button>
+        </article>
+        <article class="a11y-surface bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <span class="text-[11px] font-semibold text-teal-700">17 июня 2026</span>
+            <h3 class="text-sm font-bold text-slate-900 leading-snug">Специальное предложение на верхнюю блефаропластику</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Консультация пластического хирурга и современная коррекция верхних век в собственном хирургическом стационаре.</p>
+          </div>
+          <button type="button" data-quick-book="Консультация по верхней блефаропластике" class="text-left text-xs font-semibold text-teal-700 hover:underline">Записаться на консультацию →</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПОТРЕБИТЕЛЯМ И НОРМЫ РФ (323-ФЗ, 152-ФЗ, Приказ Минздрава № 956н) -->
+  <section id="legal" class="bg-white border-y border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-12 space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Открытая информация (323-ФЗ · Приказ Минздрава № 956н)</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Потребителям и официальные реквизиты</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="a11y-surface bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2.5 text-xs">
+          <div class="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="building-2" class="w-4 h-4 text-teal-700"></i>
+            Юридические данные
+          </div>
+          <p class="text-slate-700 font-medium">ООО «Клиника диагностики и лечения на Измайлова»</p>
+          <p class="text-slate-600">ОГРН: <strong>1145834003105</strong></p>
+          <p class="text-slate-600">ИНН / КПП: <strong>5834063350 / 583401001</strong></p>
+          <p class="text-slate-600">Юр. адрес: 440023, г. Пенза, ул. Измайлова, стр. 71</p>
+          <p class="text-slate-600">Генеральный директор: Чернова Ольга Фёдоровна</p>
+        </div>
+
+        <div class="a11y-surface bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2.5 text-xs">
+          <div class="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="award" class="w-4 h-4 text-teal-700"></i>
+            Лицензия и контроль
+          </div>
+          <p class="text-slate-700 font-medium">Лицензия № Л041-01166-58/00344242</p>
+          <p class="text-slate-600">От 07 февраля 2019 года · действует бессрочно.</p>
+          <p class="text-slate-600">Контролирующие органы: Министерство здравоохранения Пензенской области, Росздравнадзор и Роспотребнадзор по Пензенской области.</p>
+          <a href="https://izmailov-clinic.ru/" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 text-teal-700 font-semibold hover:underline pt-1">
+            Документы на izmailov-clinic.ru <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div class="a11y-surface bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2.5 text-xs">
+          <div class="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="shield" class="w-4 h-4 text-teal-700"></i>
+            Защита данных и доступная среда
+          </div>
+          <p class="text-slate-600">Обработка контактных данных выполняется в соответствии с <strong>152-ФЗ</strong>. Диагнозы и медицинская тайна через веб-формы не передаются.</p>
+          <p class="text-slate-600">Доступная среда: парковка на территории, пандус, кнопка вызова персонала, доступный вход для колясок.</p>
+          <button id="btn-open-privacy" type="button" class="inline-flex items-center gap-1 text-teal-700 font-semibold hover:underline pt-1">
+            Политика обработки персональных данных
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОНТАКТЫ -->
+  <section id="contacts" class="max-w-6xl mx-auto px-4 py-12">
+    <div class="a11y-surface bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 grid md:grid-cols-2 gap-8 items-center">
+      <div class="space-y-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Как добраться и связаться</span>
+        <h2 class="text-2xl font-extrabold text-slate-900">Контакты клиники</h2>
+        <div class="space-y-3 text-sm text-slate-700">
+          <div class="flex items-start gap-3">
+            <i data-lucide="map-pin" class="w-5 h-5 text-teal-700 shrink-0 mt-0.5"></i>
+            <div>
+              <div class="font-semibold text-slate-900">г. Пенза, ул. Измайлова, стр. 71</div>
+              <div class="text-xs text-slate-500">Удобная парковка на территории клиники</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <i data-lucide="clock" class="w-5 h-5 text-teal-700 shrink-0 mt-0.5"></i>
+            <div>
+              <div class="font-semibold text-slate-900">Поликлиника: Пн–Пт 9:00–20:00 · Сб–Вс 9:00–18:00</div>
+              <div class="text-xs text-slate-500">Стационар: круглосуточно · Дневной стационар: Пн–Пт 9:00–21:00</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <i data-lucide="phone-call" class="w-5 h-5 text-teal-700 shrink-0 mt-0.5"></i>
+            <div class="space-y-0.5">
+              <div class="font-semibold text-slate-900">+7 (8412) 23-47-73 · +7 (8412) 200-403</div>
+              <div class="text-xs text-slate-500">Email: kdl.na.izmajlova@yandex.ru</div>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="https://yandex.ru/maps/?text=Пенза%2C%20улица%20Измайлова%2C%20стр.%2071" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-800 hover:border-teal-300 transition">
+            <i data-lucide="navigation" class="w-4 h-4 text-teal-700"></i>
+            Открыть в Яндекс.Картах
+          </a>
+          <button id="btn-contacts-book" type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold transition">
+            <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+            Записаться на приём
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-teal-50/70 border border-teal-100 rounded-2xl p-6 space-y-3">
+        <div class="w-11 h-11 rounded-2xl bg-teal-700 text-white flex items-center justify-center">
+          <i data-lucide="send" class="w-5 h-5"></i>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">Удобная запись в Telegram 24/7</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Пациенты могут выбрать врача, посмотреть подготовку к УЗИ/КТ и оставить заявку прямо внутри Telegram-бота или мини-приложения — администратор сразу получает карточку и подтверждает время.
+        </p>
+        <button id="btn-tg-demo-book" type="button"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-teal-200 text-teal-800 text-xs font-semibold hover:bg-teal-100/50 transition">
+          <i data-lucide="smartphone" class="w-4 h-4"></i>
+          Протестировать онлайн-запись сейчас
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФУТЕР + ОБЯЗАТЕЛЬНЫЙ МЕДИЦИНСКИЙ ДИСКЛЕЙМЕР -->
+  <footer class="bg-slate-900 text-slate-300">
+    <div class="border-b border-slate-800 bg-slate-950/60 px-4 py-4 text-center">
+      <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-slate-200">
+        ИМЕЮТСЯ ПРОТИВОПОКАЗАНИЯ. НЕОБХОДИМА КОНСУЛЬТАЦИЯ СПЕЦИАЛИСТА.
+      </p>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="space-y-1">
+        <div class="font-semibold text-slate-200">© ООО «Клиника диагностики и лечения на Измайлова», г. Пенза</div>
+        <div>ОГРН 1145834003105 · ИНН 5834063350 · Лицензия № Л041-01166-58/00344242 от 07.02.2019 (бессрочная)</div>
+      </div>
+      <button id="btn-footer-privacy" type="button" class="text-teal-400 hover:text-teal-300 font-medium underline">
+        Политика конфиденциальности (152-ФЗ)
+      </button>
+    </div>
+  </footer>
+
+  <!-- Мобильная нижняя кнопка записи -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 p-3 flex gap-2">
+    <a href="tel:+78412234773"
+      class="px-4 py-3 rounded-xl border border-slate-200 text-slate-800 text-xs font-semibold flex items-center justify-center gap-1.5">
+      <i data-lucide="phone" class="w-4 h-4 text-teal-700"></i>
+      Позвонить
+    </a>
+    <button id="btn-mobile-book" type="button"
+      class="flex-1 py-3 rounded-xl bg-teal-700 text-white text-sm font-semibold flex items-center justify-center gap-2">
+      <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+      Записаться онлайн
+    </button>
+  </div>
+
+  <!-- Cookie-баннер (152-ФЗ) -->
+  <div id="cookie-banner" class="fixed bottom-16 md:bottom-4 left-4 right-4 md:left-auto md:right-4 md:max-w-md z-40 bg-white border border-slate-200 rounded-2xl p-4 shadow-xl text-xs space-y-3">
+    <p class="text-slate-600 leading-relaxed">
+      Мы используем cookie-файлы для корректной работы сайта и улучшения сервиса. Необязательные cookie применяются только с вашего согласия.
+    </p>
+    <div class="flex items-center gap-2">
+      <button id="btn-cookie-accept" type="button" class="flex-1 py-2 rounded-xl bg-teal-700 text-white font-semibold hover:bg-teal-800 transition">
+        Принять
+      </button>
+      <button id="btn-cookie-essential" type="button" class="flex-1 py-2 rounded-xl border border-slate-200 text-slate-700 font-semibold hover:bg-slate-50 transition">
+        Только необходимые
+      </button>
+    </div>
+  </div>
+
+  <!-- Модальное окно онлайн-записи -->
+  <div id="booking-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="sticky top-0 bg-white border-b border-slate-100 px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Онлайн-запись на приём</h3>
+          <p class="text-xs text-slate-500">Администратор свяжется для подтверждения точного времени</p>
+        </div>
+        <button id="btn-close-booking" type="button" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="booking-form" class="p-5 space-y-4">
+        <div>
+          <label for="book-target" class="block text-xs font-semibold text-slate-700 mb-1">Врач или направление *</label>
+          <input id="book-target" type="text" required placeholder="Например: Ильясов Р.Р. или УЗИ"
+            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-teal-600" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="book-date" class="block text-xs font-semibold text-slate-700 mb-1">Желаемый день</label>
+            <select id="book-date" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-teal-600"></select>
+          </div>
+          <div>
+            <label for="book-time" class="block text-xs font-semibold text-slate-700 mb-1">Удобное время</label>
+            <select id="book-time" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-teal-600">
+              <option>Утро (9:00–12:00)</option>
+              <option>День (12:00–16:00)</option>
+              <option>Вечер (16:00–20:00)</option>
+              <option>Ближайшее свободное</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="flex items-center gap-2.5 bg-teal-50/70 border border-teal-100 rounded-xl px-3.5 py-2.5 cursor-pointer">
+          <input id="book-oms" type="checkbox" class="w-4 h-4 accent-teal-700 rounded" />
+          <span class="text-xs font-medium text-teal-900">Приём по полису ОМС (есть направление 057/у)</span>
+        </label>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="book-name" class="block text-xs font-semibold text-slate-700 mb-1">Ваше имя *</label>
+            <input id="book-name" type="text" required maxlength="80" placeholder="Имя и отчество"
+              class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-teal-600" />
+          </div>
+          <div>
+            <label for="book-phone" class="block text-xs font-semibold text-slate-700 mb-1">Телефон *</label>
+            <input id="book-phone" type="tel" required maxlength="20" placeholder="+7 (900) 123-45-67"
+              class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-teal-600" />
+          </div>
+        </div>
+
+        <div>
+          <label for="book-comment" class="block text-xs font-semibold text-slate-700 mb-1">Комментарий (необязательно)</label>
+          <textarea id="book-comment" rows="2" maxlength="250" placeholder="Удобное время для звонка администратора..."
+            class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-teal-600 resize-none"></textarea>
+          <p class="text-[11px] text-slate-400 mt-1">Пожалуйста, не указывайте диагнозы и результаты анализов в форме обратной связи.</p>
+        </div>
+
+        <label class="flex items-start gap-2.5 cursor-pointer">
+          <input id="book-consent" type="checkbox" required checked class="mt-0.5 w-4 h-4 accent-teal-700 rounded shrink-0" />
+          <span class="text-xs text-slate-600 leading-snug">
+            Даю согласие ООО «КДЛ на Измайлова» на обработку контактных данных для обратной связи и записи на приём (152-ФЗ).
+          </span>
+        </label>
+
+        <div id="book-error" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold transition">
+          Отправить заявку на запись
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модальное окно «Мои заявки» -->
+  <div id="bookings-drawer" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-3xl max-h-[85vh] overflow-y-auto shadow-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">Ваши заявки в этой сессии</h3>
+        <button id="btn-close-drawer" type="button" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="bookings-list" class="space-y-2.5 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Модальное окно Политики 152-ФЗ -->
+  <div id="privacy-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl max-h-[85vh] overflow-y-auto shadow-2xl p-6 space-y-3 text-xs text-slate-600 leading-relaxed">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">Политика обработки персональных данных</h3>
+        <button id="btn-close-privacy" type="button" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p><strong>Оператор:</strong> ООО «Клиника диагностики и лечения на Измайлова» (ОГРН 1145834003105, ИНН 5834063350, 440023, г. Пенза, ул. Измайлова, стр. 71).</p>
+      <p><strong>Состав данных:</strong> через форму онлайн-записи собираются исключительно минимальные контактные данные (имя, номер телефона, выбранное направление и удобное время звонка). Сведения, составляющие врачебную тайну (диагнозы, анализы, медкарты), через сайт не собираются.</p>
+      <p><strong>Цель и хранение:</strong> данные используются только для обратного звонка администратора и согласования времени приёма в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p>
+      <button id="btn-privacy-ok" type="button" class="w-full py-2.5 rounded-xl bg-teal-700 text-white font-semibold hover:bg-teal-800 transition">
+        Закрыть
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. Grounded Clinic Data (izmailov-clinic.ru)
+    // -----------------------------------------------------------------------
+    const SERVICE_GROUPS = [
+      { id: 'all', label: 'Все отделения (11)' },
+      { id: 'surg', label: 'Хирургия и стационар' },
+      { id: 'diag', label: 'Диагностика и ОМС' },
+      { id: 'poly', label: 'Поликлиника' },
+    ];
+
+    const SERVICES = [
+  {
+    "id": "s1",
+    "title": "Гинекология",
+    "group": "surg",
+    "desc": "Лапароскопические и влагалищные операции, гистерорезектоскопия, миомэктомия, онкогинекология, кольпоскопия, интимная пластика.",
+    "items": [
+      "Комбинированные эндоскопические операции",
+      "Лапароскопическая миомэктомия и удаление кист яичников",
+      "Гистерорезектоскопия (1–4 ст. сложности)",
+      "Кольпоскопия, ВМС, операции при недержании мочи и опущении"
+    ]
+  },
+  {
+    "id": "s2",
+    "title": "Проктология",
+    "group": "surg",
+    "desc": "Лечение геморроя, иссечение трещин и свищей прямой кишки, эпителиального копчикового хода, удаление полипов, ректороманоскопия.",
+    "items": [
+      "Геморроидэктомия и лигирование латексными кольцами",
+      "Иссечение трещины и параректального свища",
+      "Иссечение эпителиального копчикового хода",
+      "Удаление полипов прямой кишки и ректороманоскопия"
+    ]
+  },
+  {
+    "id": "s3",
+    "title": "Общая хирургия",
+    "group": "surg",
+    "desc": "Лапароскопическая холецистэктомия, лечение грыж (паховых, пупочных, пищевода), операции на щитовидной железе и надпочечниках.",
+    "items": [
+      "Удаление желчного пузыря и аппендицита через проколы",
+      "Лечение паховой, пупочной, бедренной и послеоперационной грыжи",
+      "Операции на щитовидной железе и надпочечниках",
+      "Удаление атером, липом, гигром, вросшего ногтя"
+    ]
+  },
+  {
+    "id": "s4",
+    "title": "Урология",
+    "group": "poly",
+    "desc": "Лечение аденомы простаты (ТУР, лапароскопия), варикоцеле (операция Мармара), гидроцеле, кист почек, цистоуретроскопия.",
+    "items": [
+      "Биполярная плазменная ТУР простаты и мочевого пузыря",
+      "Операция Мармара при варикоцеле, операции при гидроцеле",
+      "Лапароскопическое удаление кист почки",
+      "Цистоуретроскопия, обрезание, лечение недержания мочи"
+    ]
+  },
+  {
+    "id": "s5",
+    "title": "Компьютерная томография и рентген",
+    "group": "diag",
+    "desc": "КТ всех отделов (в т.ч. с болюсным контрастом и по ОМС), КТ-ангиография сосудов, низкодозовое КТ лёгких, денситометрия, цифровой рентген.",
+    "items": [
+      "КТ головного мозга, пазух носа, грудной и брюшной полости",
+      "КТ с внутривенным болюсным контрастированием (в т.ч. по ОМС)",
+      "КТ-ангиография артерий мозга, шеи, грудной и брюшной аорты",
+      "Денситометрия и рентгенография суставов, костей, лёгких"
+    ]
+  },
+  {
+    "id": "s6",
+    "title": "Косметология и дерматология",
+    "group": "surg",
+    "desc": "Лазерная платформа Fotona 4D, RF-лифтинг Morpheus 8, биоревитализация, ботулинотерапия, контурная пластика, озонотерапия, физиотерапия.",
+    "items": [
+      "Fotona 4D, SmoothEye, LipLase, лазерное удаление образований",
+      "Микроигольчатый RF-лифтинг Morpheus 8 (лицо, шея, тело)",
+      "Биоревитализация, ботулинотерапия (Диспорт, Релатокс, Миотокс)",
+      "Коллагеностимуляция (Radiesse), плазмотерапия, микротоки"
+    ]
+  },
+  {
+    "id": "s7",
+    "title": "Ортопедия и травматология",
+    "group": "surg",
+    "desc": "Артроскопия коленного и плечевого суставов, хирургия кисти, остеосинтез, лечение контрактуры Дюпюитрена, внутрисуставные блокады.",
+    "items": [
+      "Артроскопия колена (мениск, ПКС) и плеча (операция Латарже)",
+      "Оперативная хирургия кисти (связки, сухожилия, нервы, гигромы)",
+      "Блокады суставов, плазмовитализация, кинезиотерапия",
+      "Удаление металлоконструкций и коррекция деформаций"
+    ]
+  },
+  {
+    "id": "s8",
+    "title": "Пластическая хирургия",
+    "group": "surg",
+    "desc": "Пластика лица (SMAS, блефаропластика, эндоскопический лифтинг), маммопластика и реконструкция груди, абдоминопластика, липосакция, отопластика.",
+    "items": [
+      "Блефаропластика, SMAS-лифтинг, булхорн, эндоскопический лифтинг",
+      "Маммопластика, подтяжка и реконструкция молочной железы",
+      "Абдоминопластика, бодилифт, липосакция, липофилинг",
+      "Радиочастотный лифтинг Face Tite (Inmode), отопластика"
+    ]
+  },
+  {
+    "id": "s9",
+    "title": "Химиотерапия",
+    "group": "surg",
+    "desc": "Современное отделение лекарственной противоопухолевой терапии, установка и удаление венозных порт-систем, дневной и круглосуточный стационар.",
+    "items": [
+      "Имплантация подкожной венозной порт-системы",
+      "Непрерывное введение химиопрепаратов (до 3 препаратов, до 9 часов)",
+      "Лекарственная терапия при злокачественных заболеваниях (в т.ч. по ОМС)",
+      "Удаление и обслуживание порт-систем"
+    ]
+  },
+  {
+    "id": "s10",
+    "title": "Отоларингология (ЛОР)",
+    "group": "poly",
+    "desc": "Эндоскопическая диагностика и хирургия носа и пазух (гайморотомия, полисинусотомия, септопластика), удаление аденоидов и миндалин, лечение храпа.",
+    "items": [
+      "Септопластика и подслизистая вазотомия носовых раковин",
+      "Эндоскопическая гайморотомия и шейверная полисинусотомия",
+      "Удаление аденоидов, миндалин, кист и полипов пазух носа",
+      "Оперативное лечение храпа и эндоскопическая ревизия носоглотки"
+    ]
+  },
+  {
+    "id": "s11",
+    "title": "Онкология-маммология, УЗИ и эндоскопия",
+    "group": "diag",
+    "desc": "Маммография, вакуумная биопсия под УЗИ, операции со «сторожевым» лимфоузлом, ФГДС и колоноскопия в выходные, анализы за 2 часа.",
+    "items": [
+      "Маммография, склеротерапия кист и биопсия под контролем УЗИ",
+      "Органосохраняющие операции и мастэктомия со «сторожевым» узлом",
+      "ФГДС и колоноскопия (в том числе в субботу и воскресенье)",
+      "Собственная лаборатория (результаты от 2 часов) и все виды УЗИ"
+    ]
+  }
+];
+
+    const DOC_CATS = [
+  {
+    "id": "all",
+    "label": "Все (53)"
+  },
+  {
+    "id": "heads",
+    "label": "Руководство"
+  },
+  {
+    "id": "gynecology",
+    "label": "Гинекология"
+  },
+  {
+    "id": "surgery",
+    "label": "Хирургия и проктология"
+  },
+  {
+    "id": "oncology",
+    "label": "Онкология"
+  },
+  {
+    "id": "diagnostics",
+    "label": "УЗИ / КТ / Эндоскопия"
+  },
+  {
+    "id": "ortho",
+    "label": "Травматология"
+  },
+  {
+    "id": "urology",
+    "label": "Урология"
+  },
+  {
+    "id": "ent",
+    "label": "ЛОР"
+  },
+  {
+    "id": "plastics",
+    "label": "Пластика и косметология"
+  },
+  {
+    "id": "therapy",
+    "label": "Кардиология / Терапия / Эндокринология"
+  },
+  {
+    "id": "neuro",
+    "label": "Неврология / Анестезиология"
+  }
+];
+
+    const DOCTORS = [
+  {
+    "id": "barysheva",
+    "name": "Барышева Валерия Николаевна",
+    "role": "Врач-невролог",
+    "cabinet": "Каб. 140",
+    "cats": [
+      "neuro"
+    ]
+  },
+  {
+    "id": "batrakova",
+    "name": "Батракова Алена Николаевна",
+    "role": "Врач-кардиолог, к.м.н.",
+    "cabinet": "Каб. 434",
+    "cats": [
+      "therapy"
+    ]
+  },
+  {
+    "id": "berezina",
+    "name": "Березина Валентина Николаевна",
+    "role": "Врач-психотерапевт",
+    "cabinet": "Каб. 433",
+    "cats": [
+      "neuro"
+    ]
+  },
+  {
+    "id": "vinogradova",
+    "name": "Виноградова Ольга Павловна",
+    "role": "Врач-акушер-гинеколог, д.м.н.",
+    "cabinet": "Каб. 132",
+    "cats": [
+      "gynecology"
+    ]
+  },
+  {
+    "id": "gavrilov",
+    "name": "Гаврилов Дмитрий Сергеевич",
+    "role": "Врач-анестезиолог-реаниматолог",
+    "cabinet": "Каб. 133",
+    "cats": [
+      "neuro"
+    ]
+  },
+  {
+    "id": "godukhina",
+    "name": "Годухина Елизавета Михайловна",
+    "role": "Врач-акушер-гинеколог, врач УЗИ",
+    "cabinet": "Каб. 132",
+    "cats": [
+      "gynecology",
+      "diagnostics"
+    ]
+  },
+  {
+    "id": "golubev",
+    "name": "Голубев Алексей Игоревич",
+    "role": "Врач-онколог, врач УЗИ, врач-хирург",
+    "cabinet": "Каб. 139",
+    "cats": [
+      "oncology",
+      "surgery",
+      "diagnostics"
+    ]
+  },
+  {
+    "id": "gracheva",
+    "name": "Грачева Виктория Александровна",
+    "role": "Врач-онколог",
+    "cabinet": "Каб. 139",
+    "cats": [
+      "oncology"
+    ]
+  },
+  {
+    "id": "demin",
+    "name": "Демин Денис Алексеевич",
+    "role": "Врач-уролог",
+    "cabinet": "Каб. 143",
+    "cats": [
+      "urology"
+    ]
+  },
+  {
+    "id": "denisov",
+    "name": "Денисов Александр Юрьевич",
+    "role": "Врач-травматолог-ортопед",
+    "cabinet": "Каб. 431",
+    "cats": [
+      "ortho"
+    ]
+  },
+  {
+    "id": "zhigaylo",
+    "name": "Жигайло Виктория Олеговна",
+    "role": "Врач-эндоскопист",
+    "cabinet": "Каб. 436",
+    "cats": [
+      "diagnostics"
+    ]
+  },
+  {
+    "id": "zakharevskaya",
+    "name": "Захаревская Татьяна Анатольевна",
+    "role": "Врач-акушер-гинеколог",
+    "cabinet": "Каб. 132",
+    "cats": [
+      "gynecology"
+    ]
+  },
+  {
+    "id": "zakharevskiy",
+    "name": "Захаревский Сергей Александрович",
+    "role": "Врач-акушер-гинеколог, врач-онколог, врач УЗИ, к.м.н.",
+    "cabinet": "Каб. 132",
+    "cats": [
+      "gynecology",
+      "oncology",
+      "diagnostics"
+    ]
+  },
+  {
+    "id": "zinovev_p",
+    "name": "Зиновьев Павел Дмитриевич",
+    "role": "Врач-нейрохирург",
+    "cabinet": "Каб. 435",
+    "cats": [
+      "surgery",
+      "neuro"
+    ]
+  },
+  {
+    "id": "zinovev_s",
+    "name": "Зиновьев Сергей Дмитриевич",
+    "role": "Врач-оториноларинголог",
+    "cabinet": "Каб. 432",
+    "cats": [
+      "ent"
+    ]
+  },
+  {
+    "id": "zyulkin",
+    "name": "Зюлькин Виктор Васильевич",
+    "role": "Врач-эндоскопист",
+    "cabinet": "Каб. 436",
+    "cats": [
+      "diagnostics"
+    ]
+  },
+  {
+    "id": "izvekova",
+    "name": "Извекова Татьяна Владимировна",
+    "role": "Врач-косметолог, врач-дерматовенеролог, врач-физиотерапевт",
+    "cabinet": "Каб. 145",
+    "cats": [
+      "plastics"
+    ]
+  },
+  {
+    "id": "ilyasov",
+    "name": "Ильясов Руслан Рамильевич",
+    "role": "Зам. главного врача по хирургии, зав. хирургическим отделением — хирург, онколог, уролог",
+    "cabinet": "Каб. 143+145",
+    "cats": [
+      "heads",
+      "surgery",
+      "oncology",
+      "urology"
+    ]
+  },
+  {
+    "id": "ilyasova",
+    "name": "Ильясова Светлана Николаевна",
+    "role": "Врач-акушер-гинеколог, врач УЗИ",
+    "cabinet": "Каб. 132",
+    "cats": [
+      "gynecology",
+      "diagnostics"
+    ]
+  },
+  {
+    "id": "karmanov",
+    "name": "Карманов Роман Дмитриевич",
+    "role": "Врач-анестезиолог-реаниматолог",
+    "cabinet": "Каб. 133",
+    "cats": [
+      "neuro"
+    ]
+  },
+  {
+    "id": "kasyanov",
+    "name": "Касьянов Сергей Александрович",
+    "role": "Зав. операционным блоком — врач-онколог, врач-уролог",
+    "cabinet": "Каб. 143",
+    "cats": [
+      "heads",
+      "oncology",
+      "urology"
+    ]
+  },
+  {
+    "id": "kerzhenov",
+    "name": "Керженов Няиль Мухамядиевич",
+    "role": "Врач-онколог (маммолог), врач-хирург",
+    "cabinet": "Каб. 139",
+    "cats": [
+      "oncology",
+      "surgery"
+    ]
+  },
+  {
+    "id": "kislova",
+    "name": "Кислова Татьяна Анатольевна",
+    "role": "Врач-акушер-гинеколог, врач-онколог",
+    "cabinet": "Каб. 132",
+    "cats": [
+      "gynecology",
+      "oncology"
+    ]
+  },
+  {
+    "id": "kokarev",
+    "name": "Кокарев Виктор Андреевич",
+    "role": "Врач-травматолог-ортопед (хирургия кисти)",
+    "cabinet": "Каб. 431",
+    "cats": [
+      "ortho"
+    ]
+  },
+  {
+    "id": "kuraeva",
+    "name": "Кураева Татьяна Вячеславна",
+    "role": "Врач-оториноларинголог",
+    "cabinet": "Каб. 432",
+    "cats": [
+      "ent"
+    ]
+  },
+  {
+    "id": "lisushkin",
+    "name": "Лисушкин Анатолий Викторович",
+    "role": "Врач ультразвуковой диагностики",
+    "cabinet": "Каб. 438",
+    "cats": [
+      "diagnostics"
+    ]
+  },
+  {
+    "id": "manina",
+    "name": "Манина Юлия Сергеевна",
+    "role": "Врач-эндокринолог, врач УЗИ",
+    "cabinet": "Каб. 146",
+    "cats": [
+      "therapy",
+      "diagnostics"
+    ]
+  },
+  {
+    "id": "markelova",
+    "name": "Маркелова Татьяна Николаевна",
+    "role": "Врач функциональной диагностики",
+    "cabinet": "Каб. 144",
+    "cats": [
+      "diagnostics"
+    ]
+  },
+  {
+    "id": "mironov",
+    "name": "Миронов Александр Владимирович",
+    "role": "Врач-травматолог-ортопед",
+    "cabinet": "Каб. 431",
+    "cats": [
+      "ortho"
+    ]
+  },
+  {
+    "id": "mironova",
+    "name": "Миронова Марина Александровна",
+    "role": "Зам. главного врача по онкологии, врач-онколог (химиотерапевт)",
+    "cabinet": "Каб. 139",
+    "cats": [
+      "heads",
+      "oncology"
+    ]
+  },
+  {
+    "id": "myshenkova",
+    "name": "Мышенкова Елизавета Дмитриевна",
+    "role": "Врач-эндокринолог, врач УЗИ",
+    "cabinet": "Каб. 146",
+    "cats": [
+      "therapy",
+      "diagnostics"
+    ]
+  },
+  {
+    "id": "oganezov",
+    "name": "Оганезов Валерий Ливанович",
+    "role": "Врач-колопроктолог",
+    "cabinet": "Каб. 147",
+    "cats": [
+      "surgery"
+    ]
+  },
+  {
+    "id": "osipov",
+    "name": "Осипов Алексей Владимирович",
+    "role": "Врач-уролог",
+    "cabinet": "Каб. 143",
+    "cats": [
+      "urology"
+    ]
+  },
+  {
+    "id": "pavelin",
+    "name": "Павелин Александр Анатольевич",
+    "role": "Врач-рентгенолог",
+    "cabinet": "Каб. 435",
+    "cats": [
+      "diagnostics"
+    ]
+  },
+  {
+    "id": "saraeva",
+    "name": "Сараева Екатерина Васильевна",
+    "role": "Врач-хирург, врач УЗИ",
+    "cabinet": "Каб. 438",
+    "cats": [
+      "surgery",
+      "diagnostics"
+    ]
+  },
+  {
+    "id": "smirnova",
+    "name": "Смирнова Инна Сергеевна",
+    "role": "Врач-рентгенолог",
+    "cabinet": "Каб. 145",
+    "cats": [
+      "diagnostics"
+    ]
+  },
+  {
+    "id": "starov",
+    "name": "Старов Андрей Александрович",
+    "role": "Врач-хирург, врач-онколог, врач УЗИ",
+    "cabinet": "Каб. 145",
+    "cats": [
+      "surgery",
+      "oncology",
+      "diagnostics"
+    ]
+  },
+  {
+    "id": "temnikov",
+    "name": "Темников Виктор Александрович",
+    "role": "Врач-сердечно-сосудистый хирург, к.м.н.",
+    "cabinet": "Каб. 437",
+    "cats": [
+      "surgery"
+    ]
+  },
+  {
+    "id": "tregub",
+    "name": "Трегуб Динара Ильдаровна",
+    "role": "Врач-онколог",
+    "cabinet": "Каб. 435",
+    "cats": [
+      "oncology"
+    ]
+  },
+  {
+    "id": "trusov",
+    "name": "Трусов Денис Владимирович",
+    "role": "Врач-акушер-гинеколог, врач УЗИ",
+    "cabinet": "Каб. 132",
+    "cats": [
+      "gynecology",
+      "diagnostics"
+    ]
+  },
+  {
+    "id": "turishchev",
+    "name": "Турищев Максим Алексеевич",
+    "role": "Врач-оториноларинголог",
+    "cabinet": "Каб. 432",
+    "cats": [
+      "ent"
+    ]
+  },
+  {
+    "id": "tyurin",
+    "name": "Тюрин Денис Геннадьевич",
+    "role": "Врач-пластический хирург, врач-онколог",
+    "cabinet": "Каб. 145",
+    "cats": [
+      "plastics",
+      "oncology",
+      "surgery"
+    ]
+  },
+  {
+    "id": "fadeeva",
+    "name": "Фадеева Ксения Валентиновна",
+    "role": "Врач-терапевт",
+    "cabinet": "Каб. 433",
+    "cats": [
+      "therapy"
+    ]
+  },
+  {
+    "id": "fedyashkin",
+    "name": "Федяшкин Дмитрий Анатольевич",
+    "role": "Врач-онколог",
+    "cabinet": "Каб. 139",
+    "cats": [
+      "oncology"
+    ]
+  },
+  {
+    "id": "filin",
+    "name": "Филин Дмитрий Геннадьевич",
+    "role": "Зав. оториноларингологическим отделением — врач-оториноларинголог",
+    "cabinet": "Каб. 432",
+    "cats": [
+      "heads",
+      "ent"
+    ]
+  },
+  {
+    "id": "filina",
+    "name": "Филина Анна Викторовна",
+    "role": "Врач-косметолог",
+    "cabinet": "Каб. 433",
+    "cats": [
+      "plastics"
+    ]
+  },
+  {
+    "id": "chernova",
+    "name": "Чернова Ольга Федоровна",
+    "role": "Главный врач, врач ультразвуковой диагностики",
+    "cabinet": "Каб. 438",
+    "cats": [
+      "heads",
+      "diagnostics"
+    ]
+  },
+  {
+    "id": "chudaykina",
+    "name": "Чудайкина Нина Викторовна",
+    "role": "Врач-акушер-гинеколог",
+    "cabinet": "Каб. 132",
+    "cats": [
+      "gynecology"
+    ]
+  },
+  {
+    "id": "shaipov",
+    "name": "Шаипов Ильдар Менямович",
+    "role": "Врач-травматолог-ортопед",
+    "cabinet": "Каб. 431",
+    "cats": [
+      "ortho"
+    ]
+  },
+  {
+    "id": "shalin",
+    "name": "Шалин Владислав Витальевич",
+    "role": "Врач-травматолог-ортопед",
+    "cabinet": "Каб. 431",
+    "cats": [
+      "ortho"
+    ]
+  },
+  {
+    "id": "shalygina",
+    "name": "Шалыгина Анна Сергеевна",
+    "role": "Врач-кардиолог, врач-терапевт",
+    "cabinet": "Каб. 434",
+    "cats": [
+      "therapy"
+    ]
+  },
+  {
+    "id": "shamin",
+    "name": "Шамин Владимир Павлович",
+    "role": "Зам. главного врача по пластической хирургии, пластический хирург, онколог, хирург",
+    "cabinet": "Каб. 145",
+    "cats": [
+      "heads",
+      "plastics",
+      "oncology",
+      "surgery"
+    ]
+  },
+  {
+    "id": "shitov",
+    "name": "Шитов Игорь Евгеньевич",
+    "role": "Зам. главного врача по медицинской части, врач-анестезиолог-реаниматолог",
+    "cabinet": "Каб. 133",
+    "cats": [
+      "heads",
+      "neuro"
+    ]
+  }
+];
+
+    // -----------------------------------------------------------------------
+    // 2. State & Helpers
+    // -----------------------------------------------------------------------
+    const state = {
+      serviceGroup: 'all',
+      serviceSearch: '',
+      docCat: 'all',
+      docSearch: '',
+      bookings: [],
+    };
+
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function initials(name) {
+      const p = name.trim().split(/\s+/);
+      return p.length >= 2 ? (p[0][0] + p[1][0]).toUpperCase() : name.slice(0, 2).toUpperCase();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function populateDates() {
+      const select = document.getElementById('book-date');
+      const weekdays = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+      const months = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+      const now = new Date();
+      let html = '';
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+        const label = i === 0
+          ? `Сегодня (${d.getDate()} ${months[d.getMonth()]})`
+          : i === 1
+            ? `Завтра (${d.getDate()} ${months[d.getMonth()]})`
+            : `${weekdays[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]}`;
+        html += `<option value="${esc(label)}">${esc(label)}</option>`;
+      }
+      select.innerHTML = html;
+      select.selectedIndex = 1;
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. Renderers
+    // -----------------------------------------------------------------------
+    function renderServicePills() {
+      document.getElementById('service-filter-pills').innerHTML = SERVICE_GROUPS.map((g) => {
+        const cls = state.serviceGroup === g.id ? 'pill-active' : 'bg-white text-slate-600 border-slate-200 hover:border-teal-300';
+        return `<button type="button" data-sg="${g.id}" class="shrink-0 px-3.5 py-2 rounded-full border text-xs font-semibold transition ${cls}">${esc(g.label)}</button>`;
+      }).join('');
+    }
+
+    function renderServices() {
+      const q = state.serviceSearch.trim().toLowerCase();
+      const list = SERVICES.filter((s) => {
+        if (state.serviceGroup !== 'all' && s.group !== state.serviceGroup) return false;
+        if (!q) return true;
+        return s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q);
+      });
+      const grid = document.getElementById('services-grid');
+      if (!list.length) {
+        grid.innerHTML = '<div class="sm:col-span-2 lg:col-span-3 text-center py-8 text-sm text-slate-500">Услуги по вашему запросу не найдены.</div>';
+        return;
+      }
+      grid.innerHTML = list.map((s) => `
+        <div class="a11y-surface bg-white border border-slate-200 hover:border-teal-300 rounded-2xl p-5 flex flex-col justify-between gap-4 transition shadow-xs">
+          <div class="space-y-2.5">
+            <h3 class="text-base font-bold text-slate-900">${esc(s.title)}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">${esc(s.desc)}</p>
+            <ul class="space-y-1 pt-1 border-t border-slate-100">
+              ${(s.items || []).map((it) => `<li class="text-[11px] text-slate-500 flex items-start gap-1.5"><span class="text-teal-600 font-bold">•</span><span>${esc(it)}</span></li>`).join('')}
+            </ul>
+          </div>
+          <button type="button" data-book-service="${esc(s.title)}"
+            class="w-full py-2.5 rounded-xl bg-teal-50 hover:bg-teal-700 text-teal-800 hover:text-white text-xs font-semibold transition">
+            Записаться по направлению
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderDoctorPills() {
+      document.getElementById('doctor-filter-pills').innerHTML = DOC_CATS.map((c) => {
+        const cls = state.docCat === c.id ? 'pill-active' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-teal-300';
+        return `<button type="button" data-dc="${c.id}" class="shrink-0 px-3.5 py-2 rounded-full border text-xs font-semibold transition ${cls}">${esc(c.label)}</button>`;
+      }).join('');
+    }
+
+    function renderDoctors() {
+      const q = state.docSearch.trim().toLowerCase();
+      const list = DOCTORS.filter((d) => {
+        if (state.docCat !== 'all' && !d.cats.includes(state.docCat)) return false;
+        if (!q) return true;
+        return d.name.toLowerCase().includes(q) || d.role.toLowerCase().includes(q) || d.cabinet.toLowerCase().includes(q);
+      });
+      document.getElementById('doctors-counter').textContent = `Показано специалистов: ${list.length}`;
+      const grid = document.getElementById('doctors-grid');
+      if (!list.length) {
+        grid.innerHTML = '<div class="sm:col-span-2 lg:col-span-3 text-center py-8 text-sm text-slate-500">Врачи по вашему запросу не найдены.</div>';
+        return;
+      }
+      grid.innerHTML = list.map((d) => `
+        <div class="a11y-surface bg-slate-50 border border-slate-200 hover:border-teal-300 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
+          <div class="flex items-start gap-3">
+            <div class="w-11 h-11 rounded-xl bg-teal-700 text-white font-bold text-xs flex items-center justify-center shrink-0">
+              ${esc(initials(d.name))}
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-slate-900 leading-snug">${esc(d.name)}</div>
+              <div class="text-xs text-slate-600 mt-1 leading-snug">${esc(d.role)}</div>
+              <span class="inline-block mt-2 px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[11px] font-medium text-slate-600">${esc(d.cabinet)}</span>
+            </div>
+          </div>
+          <button type="button" data-book-doctor="${esc(d.name + ' (' + d.cabinet + ')')}"
+            class="w-full py-2.5 rounded-xl bg-white border border-teal-200 hover:bg-teal-700 hover:text-white hover:border-teal-700 text-teal-800 text-xs font-semibold transition">
+            Записаться к врачу
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderBookingsDrawer() {
+      const badge = document.getElementById('bookings-badge');
+      badge.textContent = String(state.bookings.length);
+      badge.classList.toggle('hidden', state.bookings.length === 0);
+
+      const listEl = document.getElementById('bookings-list');
+      if (!state.bookings.length) {
+        listEl.innerHTML = '<p class="text-slate-500 text-center py-6">Вы ещё не оставляли заявок в этой сессии.</p>';
+        return;
+      }
+      listEl.innerHTML = state.bookings.map((b) => `
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-teal-800">Заявка #${b.id}</span>
+            <span class="px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[10px] font-semibold">Ожидает звонка</span>
+          </div>
+          <div class="font-semibold text-slate-900">${esc(b.target)}${b.oms ? ' (ОМС)' : ''}</div>
+          <div class="text-slate-600">📅 ${esc(b.date)} · ${esc(b.time)}</div>
+          <div class="text-slate-600">👤 ${esc(b.name)} · ${esc(b.phone)}</div>
+        </div>
+      `).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. Booking Modal Controls
+    // -----------------------------------------------------------------------
+    const bookingModal = document.getElementById('booking-modal');
+    function openBookingModal(prefillTarget = '', oms = false) {
+      document.getElementById('book-target').value = prefillTarget;
+      document.getElementById('book-oms').checked = oms;
+      document.getElementById('book-error').classList.add('hidden');
+      bookingModal.classList.remove('hidden');
+    }
+
+    document.getElementById('booking-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const target = document.getElementById('book-target').value.trim();
+      const date = document.getElementById('book-date').value;
+      const time = document.getElementById('book-time').value;
+      const oms = document.getElementById('book-oms').checked;
+      const name = document.getElementById('book-name').value.trim();
+      const phone = document.getElementById('book-phone').value.trim();
+      const consent = document.getElementById('book-consent').checked;
+      const errEl = document.getElementById('book-error');
+
+      const digits = phone.replace(/\D/g, '');
+      if (name.length < 2) {
+        errEl.textContent = 'Укажите ваше имя (минимум 2 символа).';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (digits.length < 10 || digits.length > 12) {
+        errEl.textContent = 'Введите корректный номер телефона (10–11 цифр).';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!consent) {
+        errEl.textContent = 'Необходимо согласие на обработку контактных данных (152-ФЗ).';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const booking = {
+        id: state.bookings.length + 1,
+        target: target || 'Консультация специалиста',
+        date,
+        time,
+        oms,
+        name,
+        phone,
+      };
+      state.bookings.unshift(booking);
+      renderBookingsDrawer();
+      bookingModal.classList.add('hidden');
+      document.getElementById('booking-form').reset();
+      document.getElementById('book-consent').checked = true;
+      showToast(`Заявка #${booking.id} принята! Администратор скоро свяжется с вами.`);
+    });
+
+    // -----------------------------------------------------------------------
+    // 5. Event Listeners
+    // -----------------------------------------------------------------------
+    document.getElementById('service-search').addEventListener('input', (e) => {
+      state.serviceSearch = e.target.value;
+      renderServices();
+    });
+    document.getElementById('service-filter-pills').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-sg]');
+      if (!btn) return;
+      state.serviceGroup = btn.getAttribute('data-sg');
+      renderServicePills();
+      renderServices();
+    });
+    document.getElementById('services-grid').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-book-service]');
+      if (!btn) return;
+      const title = btn.getAttribute('data-book-service');
+      openBookingModal(title, title.includes('ОМС'));
+    });
+
+    document.getElementById('doctor-search').addEventListener('input', (e) => {
+      state.docSearch = e.target.value;
+      renderDoctors();
+    });
+    document.getElementById('doctor-filter-pills').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-dc]');
+      if (!btn) return;
+      state.docCat = btn.getAttribute('data-dc');
+      renderDoctorPills();
+      renderDoctors();
+    });
+    document.getElementById('doctors-grid').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-book-doctor]');
+      if (!btn) return;
+      openBookingModal(btn.getAttribute('data-book-doctor'), false);
+    });
+
+        document.querySelectorAll('[data-quick-book]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-quick-book') || '';
+        openBookingModal(val, val.includes('ОМС'));
+      });
+    });
+
+    // Open booking triggers
+    ['btn-header-book', 'btn-hero-book', 'btn-contacts-book', 'btn-tg-demo-book', 'btn-mobile-book'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', () => openBookingModal('', false));
+    });
+    document.getElementById('btn-oms-book').addEventListener('click', () => openBookingModal('Приём / КТ / рентген по ОМС', true));
+    document.getElementById('btn-close-booking').addEventListener('click', () => bookingModal.classList.add('hidden'));
+    bookingModal.addEventListener('click', (e) => { if (e.target === bookingModal) bookingModal.classList.add('hidden'); });
+
+    // Bookings drawer
+    const drawer = document.getElementById('bookings-drawer');
+    document.getElementById('btn-my-bookings').addEventListener('click', () => {
+      renderBookingsDrawer();
+      drawer.classList.remove('hidden');
+    });
+    document.getElementById('btn-close-drawer').addEventListener('click', () => drawer.classList.add('hidden'));
+    drawer.addEventListener('click', (e) => { if (e.target === drawer) drawer.classList.add('hidden'); });
+
+    // Privacy modal
+    const privacyModal = document.getElementById('privacy-modal');
+    ['btn-open-privacy', 'btn-footer-privacy'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', () => privacyModal.classList.remove('hidden'));
+    });
+    ['btn-close-privacy', 'btn-privacy-ok'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', () => privacyModal.classList.add('hidden'));
+    });
+    privacyModal.addEventListener('click', (e) => { if (e.target === privacyModal) privacyModal.classList.add('hidden'); });
+
+    // Mobile nav
+    const mobileMenu = document.getElementById('mobile-menu');
+    document.getElementById('btn-mobile-menu').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Copy phone
+    document.getElementById('btn-copy-phone').addEventListener('click', () => {
+      const phone = '+7 (8412) 23-47-73';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(phone).then(() => showToast('Телефон скопирован: ' + phone)).catch(() => showToast('Телефон: ' + phone));
+      } else {
+        const tmp = document.createElement('input');
+        tmp.value = phone;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+        showToast('Телефон скопирован: ' + phone);
+      }
+    });
+
+    // Cookie banner
+    const cookieBanner = document.getElementById('cookie-banner');
+    ['btn-cookie-accept', 'btn-cookie-essential'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', () => {
+        cookieBanner.classList.add('hidden');
+        try { localStorage.setItem('kdl_cookie_ok', '1'); } catch (_) {}
+      });
+    });
+    try {
+      if (localStorage.getItem('kdl_cookie_ok') === '1') cookieBanner.classList.add('hidden');
+    } catch (_) {}
+
+    // Версия для слабовидящих (ГОСТ Р 52872)
+    const a11yBar = document.getElementById('a11y-bar');
+    function resetA11y() {
+      document.documentElement.classList.remove('a11y-lg', 'a11y-xl');
+      document.body.classList.remove('a11y-bw', 'a11y-dark', 'a11y-blue');
+    }
+    document.getElementById('btn-a11y-toggle').addEventListener('click', () => {
+      a11yBar.classList.toggle('hidden');
+    });
+    document.getElementById('btn-a11y-close').addEventListener('click', () => {
+      resetA11y();
+      a11yBar.classList.add('hidden');
+    });
+    a11yBar.addEventListener('click', (e) => {
+      const sizeBtn = e.target.closest('[data-a11y-size]');
+      if (sizeBtn) {
+        const sz = sizeBtn.getAttribute('data-a11y-size');
+        document.documentElement.classList.remove('a11y-lg', 'a11y-xl');
+        if (sz === 'lg') document.documentElement.classList.add('a11y-lg');
+        if (sz === 'xl') document.documentElement.classList.add('a11y-xl');
+        return;
+      }
+      const themeBtn = e.target.closest('[data-a11y-theme]');
+      if (themeBtn) {
+        const th = themeBtn.getAttribute('data-a11y-theme');
+        document.body.classList.remove('a11y-bw', 'a11y-dark', 'a11y-blue');
+        if (th === 'bw') document.body.classList.add('a11y-bw');
+        if (th === 'dark') document.body.classList.add('a11y-dark');
+        if (th === 'blue') document.body.classList.add('a11y-blue');
+      }
+    });
+
+    // Init
+    populateDates();
+    renderServicePills();
+    renderServices();
+    renderDoctorPills();
+    renderDoctors();
+    renderBookingsDrawer();
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+</body>
+</html>
