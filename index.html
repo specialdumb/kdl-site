@@ -48,7 +48,7 @@
     }
 
     /* Active nav tab indicator */
-    .nav-tab {
+    .nav-tab { white-space: nowrap;
       position: relative;
       padding: 6px 2px;
       color: #5D6152;
@@ -174,6 +174,7 @@
         <a href="#/doctors" data-nav="doctors" class="nav-tab">Врачи <span class="text-[11px] text-[#8E9281] font-normal">53</span></a>
         <a href="#/gallery" data-nav="gallery" class="nav-tab">Фото клиники</a>
         <a href="#/oms" data-nav="oms" class="nav-tab">ОМС и документы</a>
+        <a href="#/reviews" data-nav="reviews" class="nav-tab">Отзывы</a>
         <a href="#/contacts" data-nav="contacts" class="nav-tab">Контакты</a>
       </nav>
 
@@ -203,6 +204,7 @@
       <a href="#/doctors" data-nav-mob="doctors" class="block py-2.5 px-3 rounded-xl hover:bg-[#FDF3EB] mobile-nav-link">Врачи клиники (53)</a>
       <a href="#/gallery" data-nav-mob="gallery" class="block py-2.5 px-3 rounded-xl hover:bg-[#FDF3EB] mobile-nav-link">Фото клиники</a>
       <a href="#/oms" data-nav-mob="oms" class="block py-2.5 px-3 rounded-xl hover:bg-[#FDF3EB] mobile-nav-link">ОМС и документы</a>
+      <a href="#/reviews" data-nav-mob="reviews" class="block py-2.5 px-3 rounded-xl hover:bg-[#FDF3EB] mobile-nav-link">Отзывы пациентов</a>
       <a href="#/contacts" data-nav-mob="contacts" class="block py-2.5 px-3 rounded-xl hover:bg-[#FDF3EB] mobile-nav-link">Контакты и схема проезда</a>
     </div>
   </header>
@@ -425,29 +427,130 @@
           </div>
         </div>
 
-        <!-- ОТЗЫВЫ ПАЦИЕНТОВ (НЕЗАВИСИМЫЕ ПЛОЩАДКИ) -->
+        <!-- ОТЗЫВЫ ПАЦИЕНТОВ (КОМПАКТНЫЙ БАННЕР → РАЗДЕЛ ОТЗЫВЫ) -->
         <div class="a11y-surface bg-[#FFFEFB] border border-[#E8E2D5] soft-shadow rounded-[18px] p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div class="space-y-1.5">
             <div class="inline-flex items-center gap-2 text-xs font-bold text-[#9A5527]">
               <span class="px-2 py-0.5 rounded-md bg-[#D98A55]/15 text-[#D98A55]">★ 5,0</span>
               <span>Независимый рейтинг клиники</span>
             </div>
-            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#45483C]">Отзывы пациентов на Яндекс Картах и ПроДокторов</h2>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#45483C]">Отзывы на Яндекс Картах, Google Картах и сайте</h2>
             <p class="text-xs sm:text-sm text-[#6F7363] max-w-2xl">
-              960+ оценок и более 350 реальных отзывов пациентов о врачах, чистоте (98% положительных) и оборудовании клиники.
+              960+ оценок и более 350 реальных отзывов пациентов о врачах, чистоте и оборудовании клиники. Вы также можете оставить свой отзыв прямо на сайте.
             </p>
           </div>
           <div class="flex flex-wrap gap-2.5 shrink-0">
-            <a href="https://yandex.ru/maps/org/klinika_diagnostiki_i_lecheniya/201374846400/reviews/" target="_blank" rel="noopener noreferrer"
+            <a href="#/reviews"
               class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#B9654B] hover:bg-[#A2543C] text-white text-xs font-bold transition">
-              <span>Яндекс Карты</span>
-              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <span>Читать все отзывы</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
             </a>
-            <a href="https://prodoctorov.ru/penza/lpu/42483-klinika-diagnostiki-i-lechenie-na-izmaylova/" target="_blank" rel="noopener noreferrer"
+            <button type="button" onclick="openReviewsTab('rate')"
               class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#F2F4EC] hover:bg-[#E6E9DC] text-[#666E4E] text-xs font-bold transition">
-              <span>ПроДокторов</span>
-              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            </a>
+              <span>Оценить визит</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ПОМОЩНИК ПАЦИЕНТА (2 ВКЛАДКИ: ПОДБОР ОБСЛЕДОВАНИЯ | ПАМЯТКИ ПОДГОТОВКИ) -->
+        <div id="home-tools-card" class="a11y-surface bg-[#FFFEFB] border border-[#E8E2D5] soft-shadow rounded-[18px] p-6 sm:p-8 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#ECE6DA] pb-4">
+            <div class="inline-flex p-1 rounded-2xl bg-[#FAF8F3] border border-[#E8E2D5] gap-1 w-full sm:w-auto">
+              <button type="button" data-home-tool="checkup"
+                class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-bold transition bg-[#B9654B] text-white shadow-xs">
+                🩺 Подбор обследования (30 сек)
+              </button>
+              <button type="button" data-home-tool="prep"
+                class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-bold transition text-[#5D6152] hover:text-[#45483C]">
+                📋 Памятки подготовки
+              </button>
+            </div>
+            <span class="text-[11px] font-semibold text-[#8E9281]">Полезные сервисы клиники</span>
+          </div>
+
+          <!-- Вкладка 1: Подбор обследования -->
+          <div id="home-tool-checkup" class="space-y-5">
+            <div class="space-y-1">
+              <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#45483C]">Подберите обследование под себя за 3 клика</h2>
+              <p class="text-xs sm:text-sm text-[#6F7363]">Выберите пол, возраст и цель — система соберёт персональный список из реальных услуг клиники.</p>
+            </div>
+            <div class="grid lg:grid-cols-12 gap-5 items-start">
+              <div class="lg:col-span-6 space-y-4">
+                <div>
+                  <div class="text-xs font-bold text-[#45483C] mb-2">1. Пол пациента</div>
+                  <div id="chk-gender-group" class="grid grid-cols-2 gap-2.5">
+                    <button type="button" data-chk-g="f" class="chk-btn px-4 py-2.5 rounded-xl border text-xs font-bold transition bg-[#B9654B] text-white border-[#B9654B]">👩 Женщина</button>
+                    <button type="button" data-chk-g="m" class="chk-btn px-4 py-2.5 rounded-xl border text-xs font-bold transition bg-[#FAF8F3] text-[#45483C] border-[#E2DBC9] hover:border-[#B9654B]">👨 Мужчина</button>
+                  </div>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-[#45483C] mb-2">2. Возраст</div>
+                  <div id="chk-age-group" class="grid grid-cols-3 gap-2">
+                    <button type="button" data-chk-a="u35" class="chk-btn px-3 py-2.5 rounded-xl border text-xs font-bold transition bg-[#FAF8F3] text-[#45483C] border-[#E2DBC9] hover:border-[#B9654B]">До 35 лет</button>
+                    <button type="button" data-chk-a="35_49" class="chk-btn px-3 py-2.5 rounded-xl border text-xs font-bold transition bg-[#B9654B] text-white border-[#B9654B]">35–49 лет</button>
+                    <button type="button" data-chk-a="50p" class="chk-btn px-3 py-2.5 rounded-xl border text-xs font-bold transition bg-[#FAF8F3] text-[#45483C] border-[#E2DBC9] hover:border-[#B9654B]">50+ лет</button>
+                  </div>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-[#45483C] mb-2">3. Главная цель</div>
+                  <div id="chk-goal-group" class="flex flex-wrap gap-2">
+                    <button type="button" data-chk-goal="base" class="chk-btn px-3.5 py-2 rounded-xl border text-xs font-bold transition bg-[#666E4E] text-white border-[#666E4E]">💚 Базовый контроль</button>
+                    <button type="button" data-chk-goal="onco" class="chk-btn px-3.5 py-2 rounded-xl border text-xs font-bold transition bg-[#FAF8F3] text-[#45483C] border-[#E2DBC9] hover:border-[#666E4E]">🛡 Онкоскрининг</button>
+                    <button type="button" data-chk-goal="gi" class="chk-btn px-3.5 py-2 rounded-xl border text-xs font-bold transition bg-[#FAF8F3] text-[#45483C] border-[#E2DBC9] hover:border-[#666E4E]">🔬 ЖКТ и эндоскопия</button>
+                    <button type="button" data-chk-goal="ortho" class="chk-btn px-3.5 py-2 rounded-xl border text-xs font-bold transition bg-[#FAF8F3] text-[#45483C] border-[#E2DBC9] hover:border-[#666E4E]">🦴 Спина и суставы</button>
+                    <button type="button" data-chk-goal="beauty" class="chk-btn px-3.5 py-2 rounded-xl border text-xs font-bold transition bg-[#FAF8F3] text-[#45483C] border-[#E2DBC9] hover:border-[#666E4E]">✨ Косметология</button>
+                  </div>
+                </div>
+              </div>
+              <div class="lg:col-span-6 rounded-2xl bg-[#FAF8F3] border border-[#E8E2D5] p-5 sm:p-6 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <div id="chk-result-title" class="font-display text-lg font-extrabold text-[#45483C]">Чек-ап: Женское здоровье (базовый)</div>
+                  <span id="chk-result-badge" class="shrink-0 px-2.5 py-1 rounded-full bg-[#F2F4EC] text-[#666E4E] text-[11px] font-bold">35–49 лет</span>
+                </div>
+                <ul id="chk-result-list" class="space-y-2 text-xs sm:text-sm text-[#45483C]"></ul>
+                <p class="text-[11px] text-[#6F7363] leading-relaxed">
+                  Точную стоимость и возможность пройти часть обследований (КТ, рентген) по полису ОМС администратор уточнит при подтверждении записи.
+                </p>
+                <button id="chk-book-btn" type="button"
+                  class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#B9654B] hover:bg-[#A2543C] text-white text-xs sm:text-sm font-bold transition">
+                  <span>Записаться на это обследование</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Вкладка 2: Памятки подготовки -->
+          <div id="home-tool-prep" class="hidden space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#45483C]">Памятки подготовки к обследованиям</h2>
+                <p class="text-xs sm:text-sm text-[#6F7363]">Пошаговая инструкция (за 3 дня → за 1 день → утром) с возможностью распечатать.</p>
+              </div>
+              <div id="prep-tabs" class="flex flex-wrap gap-2">
+                <button type="button" data-prep="uzi" class="prep-tab px-4 py-2 rounded-xl border text-xs font-bold transition bg-[#666E4E] text-white border-[#666E4E]">УЗИ</button>
+                <button type="button" data-prep="ct" class="prep-tab px-4 py-2 rounded-xl border text-xs font-bold transition bg-[#FAF8F3] text-[#45483C] border-[#E2DBC9] hover:border-[#666E4E]">КТ</button>
+                <button type="button" data-prep="fgds" class="prep-tab px-4 py-2 rounded-xl border text-xs font-bold transition bg-[#FAF8F3] text-[#45483C] border-[#E2DBC9] hover:border-[#666E4E]">ФГДС</button>
+                <button type="button" data-prep="colono" class="prep-tab px-4 py-2 rounded-xl border text-xs font-bold transition bg-[#FAF8F3] text-[#45483C] border-[#E2DBC9] hover:border-[#666E4E]">Колоноскопия</button>
+                <button type="button" data-prep="labs" class="prep-tab px-4 py-2 rounded-xl border text-xs font-bold transition bg-[#FAF8F3] text-[#45483C] border-[#E2DBC9] hover:border-[#666E4E]">Анализы</button>
+              </div>
+            </div>
+            <div id="prep-steps-grid" class="grid md:grid-cols-3 gap-3.5"></div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-[#ECE6DA]">
+              <div id="prep-docs-note" class="text-xs text-[#6F7363]"></div>
+              <div class="flex flex-wrap gap-2.5 shrink-0">
+                <button id="prep-print-btn" type="button"
+                  class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FAF8F3] hover:bg-[#F2EDE3] border border-[#E2DBC9] text-xs font-bold text-[#45483C] transition">
+                  <i data-lucide="printer" class="w-4 h-4"></i>
+                  <span>Скачать / распечатать памятку</span>
+                </button>
+                <button id="prep-book-btn" type="button"
+                  class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#B9654B] hover:bg-[#A2543C] text-white text-xs font-bold transition">
+                  <span>Записаться</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -718,6 +821,207 @@
       </div>
     </section>
 
+    <!-- ==================== СТРАНИЦА: ОТЗЫВЫ (4 ВКЛАДКИ, БЕЗ ПРЫЖКОВ) ==================== -->
+    <section id="page-reviews" class="page-view">
+      <div class="max-w-6xl mx-auto px-4 py-8 sm:py-10 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-xs text-[#6F7363]"><a href="#/" class="hover:text-[#B9654B]">Главная</a> / <span class="text-[#45483C] font-semibold">Отзывы</span></div>
+            <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-[#45483C]">Отзывы пациентов клиники</h1>
+            <p class="text-xs sm:text-sm text-[#6F7363] max-w-2xl">
+              Выберите площадку во вкладках ниже: живая лента Яндекс Карт, Google Карты, отзывы на сайте или быстрая оценка визита.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <a href="https://prodoctorov.ru/penza/lpu/42483-klinika-diagnostiki-i-lechenie-na-izmaylova/" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#F2F4EC] hover:bg-[#E6E9DC] text-[#666E4E] text-xs font-bold transition">
+              <span>ПроДокторов</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- ПЕРЕКЛЮЧАТЕЛЬ ВКЛАДОК ОТЗЫВОВ -->
+        <div class="flex flex-wrap gap-2 p-1.5 rounded-2xl bg-[#FFFEFB] border border-[#E8E2D5] soft-shadow">
+          <button type="button" data-revtab="yandex" class="revtab-btn flex-1 min-w-[140px] px-4 py-2.5 rounded-xl text-xs font-bold transition bg-[#B9654B] text-white">
+            ⭐ Яндекс Карты
+          </button>
+          <button type="button" data-revtab="google" class="revtab-btn flex-1 min-w-[140px] px-4 py-2.5 rounded-xl text-xs font-bold transition text-[#5D6152] hover:bg-[#FAF8F3]">
+            🗺 Google Карты
+          </button>
+          <button type="button" data-revtab="site" class="revtab-btn flex-1 min-w-[140px] px-4 py-2.5 rounded-xl text-xs font-bold transition text-[#5D6152] hover:bg-[#FAF8F3]">
+            💬 Отзывы на сайте
+          </button>
+          <button type="button" data-revtab="rate" class="revtab-btn flex-1 min-w-[140px] px-4 py-2.5 rounded-xl text-xs font-bold transition text-[#5D6152] hover:bg-[#FAF8F3]">
+            ✍️ Оценить визит
+          </button>
+        </div>
+
+        <!-- ВКЛАДКА 1: ЯНДЕКС КАРТЫ -->
+        <div id="revpanel-yandex" class="revpanel a11y-surface bg-[#FFFEFB] border border-[#E8E2D5] soft-shadow rounded-[18px] p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-bold text-[#B9654B] uppercase tracking-wider">Яндекс Карты · Live</div>
+              <h2 class="font-display text-lg sm:text-xl font-extrabold text-[#45483C]">Все отзывы с Яндекс Карт</h2>
+            </div>
+            <a href="https://yandex.ru/maps/org/klinika_diagnostiki_i_lecheniya/201374846400/reviews/" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#B9654B] hover:bg-[#A2543C] text-white text-xs font-bold transition">
+              <span>Написать отзыв на Яндекс Картах</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+          <div class="w-full h-[560px] rounded-2xl overflow-hidden border border-[#E8E2D5] bg-[#FAF8F3]">
+            <iframe id="yandex-reviews-iframe" title="Все отзывы КДЛ на Измайлова на Яндекс Картах"
+              data-src="https://yandex.ru/maps-reviews-widget/201374846400?comments"
+              class="w-full h-full border-0" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+
+        <!-- ВКЛАДКА 2: GOOGLE КАРТЫ -->
+        <div id="revpanel-google" class="revpanel hidden a11y-surface bg-[#FFFEFB] border border-[#E8E2D5] soft-shadow rounded-[18px] p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-bold text-[#666E4E] uppercase tracking-wider">Google Карты</div>
+              <h2 class="font-display text-lg sm:text-xl font-extrabold text-[#45483C]">Карточка и отзывы на Google Maps</h2>
+            </div>
+            <a href="https://www.google.ru/maps/place/%D0%9A%D0%BB%D0%B8%D0%BD%D0%B8%D0%BA%D0%B0+%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D0%B8+%2B+%D0%BB%D0%B5%D1%87%D0%B5%D0%BD%D0%B8%D1%8F+%D0%BD%D0%B0+%D0%98%D0%B7%D0%BC%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0/@53.1826789,45.047922,17z/data=!4m8!3m7!1s0x41410088a6a6d9d7:0x67be8669f8612dd5!8m2!3d53.1826789!4d45.047922!9m1!1b1!16s%2Fg%2F11j8qdzmf9?hl=ru" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#666E4E] hover:bg-[#555C40] text-white text-xs font-bold transition">
+              <span>Открыть все отзывы в Google Картах</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+          <p class="text-xs sm:text-sm text-[#6F7363]">
+            Официальная карточка «Клиника диагностики + лечения на Измайлова» (г. Пенза, ул. Измайлова, 71). Нажмите кнопку выше, чтобы прочитать все отзывы пациентов на Google Maps или оставить свой.
+          </p>
+          <div class="w-full h-[460px] rounded-2xl overflow-hidden border border-[#E8E2D5] bg-[#FAF8F3]">
+            <iframe id="google-maps-iframe" title="Клиника на Google Картах"
+              data-src="https://www.google.com/maps?q=53.1826789,45.047922&hl=ru&z=17&output=embed"
+              class="w-full h-full border-0" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+
+        <!-- ВКЛАДКА 3: ОТЗЫВЫ НА САЙТЕ + ФОРМА ПУБЛИКАЦИИ -->
+        <div id="revpanel-site" class="revpanel hidden grid lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 a11y-surface bg-[#FFFEFB] border border-[#E8E2D5] soft-shadow rounded-[18px] p-6 space-y-4">
+            <div class="space-y-1">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF3EB] text-[#B9654B] text-[11px] font-bold uppercase tracking-wider">
+                Публикация на сайте
+              </span>
+              <h2 class="font-display text-xl font-extrabold text-[#45483C]">Оставить отзыв на сайте</h2>
+              <p class="text-xs text-[#6F7363]">
+                Отзыв публикуется после быстрой проверки администратором (по 152-ФЗ просим не указывать в тексте телефон, фамилию или диагноз).
+              </p>
+            </div>
+            <form id="pub-review-form" class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold text-[#45483C] mb-1">Имя или псевдоним для публикации *</label>
+                <input id="pub-rev-name" type="text" required minlength="2" maxlength="60" placeholder="Например, Елена или Пациент"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F3] border border-[#E2DBC9] text-sm focus:outline-none focus:border-[#B9654B]" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#45483C] mb-1">Врач или направление (необязательно)</label>
+                <input id="pub-rev-doc" type="text" maxlength="100" placeholder="Например, УЗИ / Гинекология"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F3] border border-[#E2DBC9] text-sm focus:outline-none focus:border-[#B9654B]" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#45483C] mb-1.5">Оценка *</label>
+                <div id="pub-rev-stars" class="flex gap-1.5">
+                  <button type="button" data-pub-star="1" class="px-3 py-2 rounded-xl border border-[#E2DBC9] bg-[#FAF8F3] text-xs font-bold text-[#45483C]">1 ★</button>
+                  <button type="button" data-pub-star="2" class="px-3 py-2 rounded-xl border border-[#E2DBC9] bg-[#FAF8F3] text-xs font-bold text-[#45483C]">2 ★</button>
+                  <button type="button" data-pub-star="3" class="px-3 py-2 rounded-xl border border-[#E2DBC9] bg-[#FAF8F3] text-xs font-bold text-[#45483C]">3 ★</button>
+                  <button type="button" data-pub-star="4" class="px-3 py-2 rounded-xl border border-[#E2DBC9] bg-[#FAF8F3] text-xs font-bold text-[#45483C]">4 ★</button>
+                  <button type="button" data-pub-star="5" class="px-3 py-2 rounded-xl border border-[#666E4E] bg-[#666E4E] text-xs font-bold text-white">5 ★</button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#45483C] mb-1">Ваш отзыв *</label>
+                <textarea id="pub-rev-text" rows="4" required minlength="10" maxlength="1000" placeholder="Поделитесь впечатлениями о приёме, враче и клинике..."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F3] border border-[#E2DBC9] text-sm focus:outline-none focus:border-[#B9654B]"></textarea>
+              </div>
+              <label class="flex items-start gap-2 text-[11px] text-[#6F7363] cursor-pointer">
+                <input id="pub-rev-consent" type="checkbox" required class="mt-0.5 accent-[#B9654B]" />
+                <span>Даю согласие на обработку и модерацию текста отзыва (срок хранения — до 24 мес., досрочное удаление по запросу на kdl.na.izmajlova@yandex.ru, ФЗ № 152-ФЗ).</span>
+              </label>
+              <label class="flex items-start gap-2 text-[11px] text-[#6F7363] cursor-pointer">
+                <input id="pub-rev-pub-consent" type="checkbox" required class="mt-0.5 accent-[#B9654B]" />
+                <span>Даю отдельное согласие на публикацию указанного имени/псевдонима и текста отзыва в открытом доступе на сайте (ст. 10.1 ФЗ № 152-ФЗ).</span>
+              </label>
+              <button id="pub-rev-submit" type="submit"
+                class="w-full px-5 py-3 rounded-xl bg-[#B9654B] hover:bg-[#A2543C] text-white text-xs sm:text-sm font-bold transition">
+                Опубликовать отзыв
+              </button>
+              <div id="pub-rev-msg" class="hidden text-xs font-semibold rounded-xl px-3.5 py-2.5"></div>
+            </form>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-display text-xl font-extrabold text-[#45483C]">Отзывы, оставленные на сайте</h2>
+              <span id="site-reviews-count" class="text-xs font-bold text-[#6F7363]">Загрузка...</span>
+            </div>
+            <div id="site-reviews-list" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- ВКЛАДКА 4: УМНАЯ ОЦЕНКА ВИЗИТА (1–3 ЗАВЕДУЮЩЕЙ / 4–5 НА КАРТЫ) -->
+        <div id="revpanel-rate" class="revpanel hidden a11y-surface bg-[#FFFEFB] border border-[#E8E2D5] soft-shadow rounded-[18px] p-6 sm:p-7 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="text-xs font-bold text-[#858D68] uppercase tracking-wider">Обратная связь после приёма</div>
+              <h2 class="font-display text-xl font-extrabold text-[#45483C]">Уже были у нас? Оцените ваш визит</h2>
+              <p class="text-xs sm:text-sm text-[#6F7363]">Выберите оценку от 1 до 5 — это займёт 10 секунд.</p>
+            </div>
+            <div id="smart-review-stars" class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-rev-star="1" class="px-3.5 py-2.5 rounded-xl border border-[#E2DBC9] bg-[#FAF8F3] hover:border-[#B9654B] text-xs font-bold text-[#45483C] transition">1 ★</button>
+              <button type="button" data-rev-star="2" class="px-3.5 py-2.5 rounded-xl border border-[#E2DBC9] bg-[#FAF8F3] hover:border-[#B9654B] text-xs font-bold text-[#45483C] transition">2 ★</button>
+              <button type="button" data-rev-star="3" class="px-3.5 py-2.5 rounded-xl border border-[#E2DBC9] bg-[#FAF8F3] hover:border-[#B9654B] text-xs font-bold text-[#45483C] transition">3 ★</button>
+              <button type="button" data-rev-star="4" class="px-3.5 py-2.5 rounded-xl border border-[#E2DBC9] bg-[#FAF8F3] hover:border-[#666E4E] text-xs font-bold text-[#45483C] transition">4 ★</button>
+              <button type="button" data-rev-star="5" class="px-3.5 py-2.5 rounded-xl border border-[#E2DBC9] bg-[#FAF8F3] hover:border-[#666E4E] text-xs font-bold text-[#45483C] transition">5 ★</button>
+            </div>
+          </div>
+
+          <div id="smart-review-high" class="hidden rounded-2xl bg-[#F2F4EC] border border-[#D9DEC9] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="text-xs sm:text-sm text-[#45483C]">
+              <b>Спасибо за высокую оценку!</b> Поделитесь парой слов о враче на удобной площадке — это помогает другим пациентам:
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <a href="https://yandex.ru/maps/org/klinika_diagnostiki_i_lecheniya/201374846400/reviews/" target="_blank" rel="noopener noreferrer"
+                class="px-3.5 py-2 rounded-xl bg-[#B9654B] hover:bg-[#A2543C] text-white text-xs font-bold transition">Яндекс Карты →</a>
+              <a href="https://www.google.ru/maps/place/%D0%9A%D0%BB%D0%B8%D0%BD%D0%B8%D0%BA%D0%B0+%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D0%B8+%2B+%D0%BB%D0%B5%D1%87%D0%B5%D0%BD%D0%B8%D1%8F+%D0%BD%D0%B0+%D0%98%D0%B7%D0%BC%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0/@53.1826789,45.047922,17z/data=!4m8!3m7!1s0x41410088a6a6d9d7:0x67be8669f8612dd5!8m2!3d53.1826789!4d45.047922!9m1!1b1!16s%2Fg%2F11j8qdzmf9?hl=ru" target="_blank" rel="noopener noreferrer"
+                class="px-3.5 py-2 rounded-xl bg-[#666E4E] hover:bg-[#555C40] text-white text-xs font-bold transition">Google Карты →</a>
+              <a href="https://prodoctorov.ru/penza/lpu/42483-klinika-diagnostiki-i-lechenie-na-izmaylova/" target="_blank" rel="noopener noreferrer"
+                class="px-3.5 py-2 rounded-xl bg-white border border-[#D9DEC9] text-[#666E4E] text-xs font-bold hover:bg-[#FAF8F3] transition">ПроДокторов →</a>
+            </div>
+          </div>
+
+          <form id="smart-review-low" class="hidden rounded-2xl bg-[#FAF8F3] border border-[#EFD4BF] p-5 space-y-3">
+            <div class="text-xs sm:text-sm font-bold text-[#A2543C]">
+              Нам жаль, что визит прошёл не идеально. Напишите заведующей напрямую — сообщение не публикуется в открытом доступе и уходит лично руководству на разбор:
+            </div>
+            <div class="grid sm:grid-cols-2 gap-2.5">
+              <input id="srev-name" type="text" required placeholder="Ваше имя"
+                class="px-3.5 py-2.5 rounded-xl bg-white border border-[#E2DBC9] text-xs sm:text-sm focus:outline-none focus:border-[#B9654B]" />
+              <input id="srev-phone" type="tel" required placeholder="Телефон для обратной связи (+7 ...)"
+                class="px-3.5 py-2.5 rounded-xl bg-white border border-[#E2DBC9] text-xs sm:text-sm focus:outline-none focus:border-[#B9654B]" />
+            </div>
+            <textarea id="srev-text" rows="3" required placeholder="Расскажите коротко, что произошло..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E2DBC9] text-xs sm:text-sm focus:outline-none focus:border-[#B9654B]"></textarea>
+            <label class="flex items-start gap-2 text-[11px] text-[#6F7363] cursor-pointer">
+              <input id="srev-consent" type="checkbox" required class="mt-0.5 accent-[#B9654B]" />
+              <span>Согласен(на) на обработку персональных данных для обратной связи от руководства клиники (152-ФЗ).</span>
+            </label>
+            <div class="flex flex-wrap items-center gap-3">
+              <button id="srev-submit" type="submit"
+                class="px-4 py-2.5 rounded-xl bg-[#B9654B] hover:bg-[#A2543C] text-white text-xs font-bold transition">
+                Отправить руководству на разбор
+              </button>
+              <span id="srev-status" class="text-xs font-semibold text-[#666E4E]"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== СТРАНИЦА 6: КОНТАКТЫ ==================== -->
     <section id="page-contacts" class="page-view">
       <div class="max-w-6xl mx-auto px-4 py-8 sm:py-10 space-y-6">
@@ -868,7 +1172,12 @@
               </div>
               <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-[#45483C]">Заявки пациентов (сайт + Telegram)</h1>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="admin-export-csv-btn" type="button"
+                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#666E4E] hover:bg-[#555C40] text-white text-xs font-bold transition">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Отчёт в Excel (CSV)</span>
+              </button>
               <button id="admin-refresh-btn" type="button"
                 class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-[#E2DBC9] hover:border-[#B9654B] text-xs font-bold text-[#45483C] transition">
                 <i data-lucide="refresh-cw" class="w-4 h-4"></i>
@@ -901,6 +1210,28 @@
             </div>
           </div>
 
+          <!-- ДАШБОРД РУКОВОДИТЕЛЯ: ДИНАМИКА + КОНВЕРСИЯ + ТОП-5 -->
+          <div class="grid lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-7 bg-[#FFFEFB] border border-[#E8E2D5] soft-shadow rounded-2xl p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold text-[#6F7363] uppercase tracking-wider">Аналитика руководителя</div>
+                  <div class="font-display text-base font-extrabold text-[#45483C]">Заявки за последние 7 дней</div>
+                </div>
+                <div class="flex flex-wrap gap-2 text-[11px] font-bold">
+                  <span class="px-2.5 py-1 rounded-lg bg-[#FAF8F3] border border-[#E8E2D5] text-[#45483C]">7 дн: <span id="adm-kpi-7d" class="text-[#B9654B]">0</span></span>
+                  <span class="px-2.5 py-1 rounded-lg bg-[#FAF8F3] border border-[#E8E2D5] text-[#45483C]">30 дн: <span id="adm-kpi-30d" class="text-[#666E4E]">0</span></span>
+                  <span class="px-2.5 py-1 rounded-lg bg-[#F2F4EC] border border-[#D9DEC9] text-[#666E4E]">Завершено: <span id="adm-kpi-completed">0 (0%)</span></span>
+                </div>
+              </div>
+              <div id="adm-chart-7d" class="grid grid-cols-7 gap-2 items-end h-32 pt-4"></div>
+            </div>
+            <div class="lg:col-span-5 bg-[#FFFEFB] border border-[#E8E2D5] soft-shadow rounded-2xl p-5 space-y-3">
+              <div class="text-xs font-bold text-[#6F7363] uppercase tracking-wider">Топ-5 популярных направлений / врачей</div>
+              <div id="adm-top-directions" class="space-y-2.5"></div>
+            </div>
+          </div>
+
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div id="admin-status-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
             <div class="relative w-full md:w-72">
@@ -911,6 +1242,40 @@
           </div>
 
           <div id="admin-bookings-list" class="space-y-3"></div>
+
+          <!-- МОДЕРАЦИЯ ОТЗЫВОВ С САЙТА -->
+          <div class="pt-4 border-t border-[#E8E2D5] space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-[#6F7363] uppercase tracking-wider">Модерация (152-ФЗ)</div>
+                <h2 class="font-display text-lg font-extrabold text-[#45483C]">Отзывы пациентов с сайта</h2>
+              </div>
+              <span id="admin-reviews-count" class="text-xs font-bold text-[#6F7363]">0</span>
+            </div>
+            <div id="admin-reviews-list" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Модальное окно подтверждения удаления заявки (152-ФЗ) -->
+          <div id="admin-delete-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+            <div class="bg-[#FFFEFB] border border-[#E8E2D5] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
+              <div class="space-y-1">
+                <div class="text-xs font-bold text-rose-700 uppercase tracking-wider">Удаление по 152-ФЗ</div>
+                <h3 class="font-display text-lg font-extrabold text-[#45483C]">Удалить заявку навсегда?</h3>
+                <p id="admin-delete-desc" class="text-xs sm:text-sm text-[#6F7363] leading-relaxed"></p>
+              </div>
+              <div id="admin-delete-error" class="hidden text-xs font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></div>
+              <div class="flex items-center justify-end gap-2.5 pt-1">
+                <button id="admin-delete-cancel" type="button"
+                  class="px-4 py-2.5 rounded-xl bg-[#FAF8F3] hover:bg-[#F2EDE3] border border-[#E2DBC9] text-xs font-bold text-[#45483C] transition">
+                  Отмена
+                </button>
+                <button id="admin-delete-confirm" type="button"
+                  class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
+                  🗑 Удалить навсегда
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -936,6 +1301,7 @@
           <div class="font-bold text-white mb-2">Пациентам</div>
           <div><a href="#/oms" class="hover:text-[#E8B088]">Лечение по полису ОМС</a></div>
           <div><a href="#/oms" class="hover:text-[#E8B088]">Реквизиты и лицензия</a></div>
+          <div><a href="#/reviews" class="hover:text-[#E8B088]">Отзывы пациентов</a></div>
           <div><a href="#/contacts" class="hover:text-[#E8B088]">Контакты и режим работы</a></div>
         </div>
         <div class="space-y-1.5">
@@ -1066,9 +1432,9 @@
       </div>
       <p><b>1. Оператор:</b> ООО «Клиника диагностики и лечения на Измайлова» (ОГРН 1145834003105, ИНН 5834063350, КПП 583401001, 440023, г. Пенза, ул. Измайлова, стр. 71).</p>
       <p><b>2. Состав обрабатываемых данных:</b> через формы сайта собираются контактные данные (имя, номер телефона, желаемое направление, дата/время визита и необязательный организационный комментарий до 250 символов). При записи через Telegram-бота или Mini App дополнительно сохраняются технические идентификаторы Telegram (Telegram ID и @username при наличии). Специальные категории данных о здоровье (диагнозы, симптомы, результаты анализов) формой не запрашиваются. Если пользователь по собственной инициативе укажет такие сведения в комментарии, они обрабатываются исключительно для организации приёма и удаляются в те же сроки (либо досрочно по обращению).</p>
-      <p><b>3. Цели и правовые основания:</b> обработка осуществляется на основании согласия субъекта персональных данных (ст. 6 и ст. 9 ФЗ № 152-ФЗ) исключительно для обратной связи, подтверждения записи и информирования о подготовке к приёму.</p>
+      <p><b>3. Цели и правовые основания:</b> обработка осуществляется на основании согласия субъекта персональных данных (ст. 6, ст. 9 и ст. 10.1 ФЗ № 152-ФЗ) для обратной связи, подтверждения записи, информирования о подготовке к приёму, направления автоматических напоминаний о предстоящем визите, запроса обратной связи о качестве обслуживания, а также модерации и публикации отзывов на сайте (при отдельном согласии автора).</p>
       <p><b>4. Хранение и сторонние сервисы:</b> заявки сохраняются на сервере обработки заявок (инфраструктура Amvera, РФ) и передаются администраторам клиники для обратной связи. Персональные данные из формы не сохраняются в <code>localStorage</code> браузера. Для отображения шрифтов, иконок и фотографий сайт обращается к внешним CDN (Google Fonts, Tailwind/Unpkg, Яндекс), которые получают стандартные технические данные запроса (IP, User-Agent). <i>Версия политики: 2026-04-v4.</i></p>
-      <p><b>5. Срок хранения и удаление данных:</b> активные и подтверждённые заявки хранятся до завершения приёма или отмены обращения; завершённые и отменённые заявки автоматически удаляются спустя 180 календарных дней с даты закрытия/отмены. Технические резервные копии базы данных хранятся не более 7 календарных дней и удаляются автоматически. При досрочном отзыве согласия заявка и техническая резервная копия удаляются из базы немедленно, а связанные копии уведомлений в Telegram удаляются или обезличиваются автоматически (при временном сбое Telegram API — в порядке контролируемой повторной очистки с уведомлением ответственного администратора). Отозвать согласие и направить запрос по ст. 20 ФЗ № 152-ФЗ можно по адресу <a href="mailto:kdl.na.izmajlova@yandex.ru" class="text-[#B9654B] underline">kdl.na.izmajlova@yandex.ru</a> или в регистратуре клиники; срок ответа — до 10 рабочих дней.</p>
+      <p><b>5. Срок хранения, доступ и удаление данных:</b> активные и подтверждённые заявки хранятся до завершения приёма или отмены обращения; завершённые и отменённые заявки автоматически удаляются спустя 180 календарных дней с даты закрытия/отмены. Отзывы пациентов на сайте хранятся до 24 месяцев (либо удаляются досрочно по запросу автора). Технические журналы аудита и записи антиспам-защиты хранятся не более 12 месяцев, резервные копии базы данных — не более 7 календарных дней и удаляются автоматически. При досрочном отзыве согласия заявка и резервная копия удаляются немедленно, а копии уведомлений в Telegram очищаются автоматически. Реализовать право на доступ к данным (ст. 14 ФЗ № 152-ФЗ) можно командой <code>/mydata</code> в Telegram-боте, а также запросом по адресу <a href="mailto:kdl.na.izmajlova@yandex.ru" class="text-[#B9654B] underline">kdl.na.izmajlova@yandex.ru</a> или в регистратуре клиники; срок ответа — до 10 рабочих дней.</p>
     </div>
   </div>
 
@@ -1170,7 +1536,7 @@
     let lightboxIdx = 0;
 
     // ==================== МНОГОСТРАНИЧНЫЙ РОУТЕР ====================
-    const ROUTES = ['home', 'services', 'doctors', 'gallery', 'oms', 'contacts', 'admin'];
+    const ROUTES = ['home', 'services', 'doctors', 'gallery', 'oms', 'reviews', 'contacts', 'admin'];
 
     function getRouteFromHash() {
       const raw = (window.location.hash || '#/').replace(/^#\/?/, '').split('?')[0].trim();
@@ -1194,6 +1560,7 @@
       });
       document.getElementById('mobile-menu').classList.add('hidden');
       if (route === 'admin') initAdminPage();
+      if (route === 'reviews') activateReviewsTab(activeReviewsTab);
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
@@ -1748,8 +2115,10 @@
 
       document.getElementById('admin-login-box').classList.add('hidden');
       document.getElementById('admin-dashboard').classList.remove('hidden');
+      renderAdminAnalytics();
       renderAdminPills();
       renderAdminList();
+      loadAdminReviews();
       return true;
     }
 
@@ -1875,6 +2244,12 @@
           btn.addEventListener('click', () => updateAdminBookingStatus(b.id, def.st));
           actions.appendChild(btn);
         });
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'px-3 py-2 rounded-xl border border-rose-300 bg-white hover:bg-rose-50 text-rose-700 text-xs font-bold transition';
+        delBtn.textContent = '🗑 Удалить';
+        delBtn.addEventListener('click', () => openDeleteBookingModal(b));
+        actions.appendChild(delBtn);
 
         card.append(info, actions);
         box.appendChild(card);
@@ -2037,6 +2412,673 @@
     renderBookingsDrawer();
     navigateTo(getRouteFromHash());
     if (window.lucide) window.lucide.createIcons();
+  
+    // ==================== ДАШБОРД РУКОВОДИТЕЛЯ И ЭКСПОРТ CSV ====================
+    function parseRuDate(str) {
+      const m = String(str || '').match(/(\d{2})\.(\d{2})\.(\d{4})/);
+      if (!m) return null;
+      return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+    }
+
+    function renderAdminAnalytics() {
+      const chartBox = document.getElementById('adm-chart-7d');
+      const topBox = document.getElementById('adm-top-directions');
+      if (!chartBox || !topBox) return;
+
+      const now = new Date();
+      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      let c7 = 0, c30 = 0, completedCnt = 0;
+      const dayBuckets = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(todayStart.getTime() - i * 86400000);
+        const key = `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`;
+        dayBuckets.push({ key, date: d, count: 0 });
+      }
+      const dirCounts = {};
+
+      adminBookingsCache.forEach(b => {
+        if (b.status === 'completed') completedCnt++;
+        const dt = parseRuDate(b.created_at);
+        if (dt) {
+          const diffDays = Math.floor((todayStart - dt) / 86400000);
+          if (diffDays >= 0 && diffDays < 7) c7++;
+          if (diffDays >= 0 && diffDays < 30) c30++;
+          const key = `${String(dt.getDate()).padStart(2, '0')}.${String(dt.getMonth() + 1).padStart(2, '0')}`;
+          const bucket = dayBuckets.find(x => x.key === key);
+          if (bucket) bucket.count++;
+        }
+        const dName = String(b.direction || 'Консультация').trim();
+        dirCounts[dName] = (dirCounts[dName] || 0) + 1;
+      });
+
+      const total = adminBookingsCache.length || 0;
+      const convPct = total ? Math.round((completedCnt / total) * 100) : 0;
+      const el7 = document.getElementById('adm-kpi-7d');
+      const el30 = document.getElementById('adm-kpi-30d');
+      const elComp = document.getElementById('adm-kpi-completed');
+      if (el7) el7.textContent = String(c7);
+      if (el30) el30.textContent = String(c30);
+      if (elComp) elComp.textContent = `${completedCnt} (${convPct}%)`;
+
+      const maxDay = Math.max(1, ...dayBuckets.map(x => x.count));
+      chartBox.innerHTML = '';
+      dayBuckets.forEach(item => {
+        const col = document.createElement('div');
+        col.className = 'flex flex-col items-center justify-end gap-1.5 h-full';
+        const cntEl = document.createElement('div');
+        cntEl.className = 'text-[11px] font-bold text-[#45483C]';
+        cntEl.textContent = String(item.count);
+        const barWrap = document.createElement('div');
+        barWrap.className = 'w-full max-w-[34px] flex-1 flex items-end bg-[#FAF8F3] rounded-t-lg overflow-hidden';
+        const bar = document.createElement('div');
+        const hPct = item.count > 0 ? Math.max(12, Math.round((item.count / maxDay) * 100)) : 4;
+        bar.style.height = hPct + '%';
+        bar.className = 'w-full rounded-t-lg transition-all ' + (item.count > 0 ? 'bg-[#B9654B]' : 'bg-[#E8E2D5]');
+        barWrap.appendChild(bar);
+        const lbl = document.createElement('div');
+        lbl.className = 'text-[10px] font-semibold text-[#6F7363]';
+        lbl.textContent = item.key;
+        col.append(cntEl, barWrap, lbl);
+        chartBox.appendChild(col);
+      });
+
+      const top5 = Object.entries(dirCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      topBox.innerHTML = '';
+      if (!top5.length) {
+        const empty = document.createElement('div');
+        empty.className = 'text-xs text-[#6F7363]';
+        empty.textContent = 'Статистика появится после первых заявок.';
+        topBox.appendChild(empty);
+      } else {
+        const maxDir = Math.max(1, top5[0][1]);
+        top5.forEach(([name, count]) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'space-y-1';
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 text-xs';
+          const nm = document.createElement('span');
+          nm.className = 'font-semibold text-[#45483C] truncate';
+          nm.textContent = name;
+          const val = document.createElement('span');
+          val.className = 'font-bold text-[#666E4E] shrink-0';
+          val.textContent = String(count);
+          row.append(nm, val);
+          const track = document.createElement('div');
+          track.className = 'w-full h-2 rounded-full bg-[#FAF8F3] overflow-hidden';
+          const fill = document.createElement('div');
+          fill.className = 'h-full rounded-full bg-[#858D68]';
+          fill.style.width = Math.max(8, Math.round((count / maxDir) * 100)) + '%';
+          track.appendChild(fill);
+          wrap.append(row, track);
+          topBox.appendChild(wrap);
+        });
+      }
+    }
+
+    function exportAdminBookingsCSV() {
+      const headers = ['ID', 'Создана', 'Статус', 'Источник', 'Направление / врач', 'Желаемое время', 'Пациент', 'Телефон', 'Комментарий'];
+      const esc = (v) => '"' + String(v ?? '').replace(/"/g, '""').replace(/\r?\n/g, ' ') + '"';
+      const lines = [headers.map(esc).join(';')];
+      adminBookingsCache.forEach(b => {
+        const stLbl = (ADMIN_STATUS_META[b.status] && ADMIN_STATUS_META[b.status].label) || b.status || '';
+        const srcLbl = b.source === 'website' ? 'Сайт' : 'Telegram';
+        lines.push([b.id, b.created_at, stLbl, srcLbl, b.direction, b.preferred_time, b.patient_name, b.phone, b.comment].map(esc).join(';'));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kdl-izmailova-report-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('admin-export-csv-btn')?.addEventListener('click', exportAdminBookingsCSV);
+
+    // ==================== ПОДБОР ЧЕК-АПА ЗА 3 КЛИКА (ГЛАВНАЯ) ====================
+    const chkState = { gender: 'f', age: '35_49', goal: 'base' };
+    const AGE_LABELS_SITE = { u35: 'До 35 лет', '35_49': '35–49 лет', '50p': '50+ лет' };
+
+    function getCheckupPackage(g, a, goal) {
+      const isF = g === 'f';
+      if (goal === 'onco') {
+        return isF
+          ? { title: 'Чек-ап: Онкоскрининг для женщин', items: ['Консультация онколога-маммолога', a === 'u35' ? 'УЗИ молочных желёз' : 'Маммография + УЗИ молочных желёз', 'Низкодозовое КТ органов грудной клетки (доступно по ОМС)', 'УЗИ органов брюшной полости и малого таза + анализы (от 2 часов)'] }
+          : { title: 'Чек-ап: Онкоскрининг для мужчин', items: [a === 'u35' ? 'Консультация уролога + УЗИ почек и мочевого пузыря' : 'Консультация уролога (скрининг простаты, ПСА)', 'Низкодозовое КТ органов грудной клетки (в т.ч. по ОМС)', 'УЗИ органов брюшной полости + лабораторный профиль', 'Скрининговая ФГДС / колоноскопия (доступна в выходные)'] };
+      }
+      if (goal === 'gi') {
+        return { title: 'Чек-ап: ЖКТ и эндоскопия', items: ['ФГДС (гастроскопия) — в т.ч. в выходные и под медикаментозным сном', 'Колоноскопия по показаниям или в возрасте 45+', 'УЗИ органов брюшной полости на аппарате экспертного класса', 'Консультация профильного специалиста (хирург / проктолог)'] };
+      }
+      if (goal === 'ortho') {
+        return { title: 'Чек-ап: Спина и суставы', items: ['Консультация травматолога-ортопеда', 'КТ или цифровой рентген суставов / позвоночника (в т.ч. по ОМС)', a === '50p' ? 'Денситометрия (оценка плотности костной ткани)' : 'УЗИ мягких тканей и связочного аппарата', 'План лечения: блокады, плазмовитализация или артроскопия при показаниях'] };
+      }
+      if (goal === 'beauty') {
+        return { title: 'Чек-ап: Косметология и омоложение', items: ['Консультация врача-косметолога / дерматолога', 'Диагностика кожи и подбор аппаратной программы (Fotona 4D, Morpheus 8)', 'Индивидуальный план уходовых и инъекционных процедур'] };
+      }
+      return isF
+        ? { title: 'Чек-ап: Женское здоровье (базовый)', items: ['Приём гинеколога + кольпоскопия и УЗИ малого таза', a === '50p' ? 'Маммография + денситометрия' : 'УЗИ молочных желёз / маммография по возрасту', 'УЗИ брюшной полости и щитовидной железы', 'Собственная лаборатория: базовые анализы за 2 часа'] }
+        : { title: 'Чек-ап: Мужское здоровье (базовый)', items: ['Приём уролога + УЗИ почек, мочевого пузыря и простаты', 'УЗИ брюшной полости и щитовидной железы', 'Низкодозовое КТ лёгких / цифровой рентген (в т.ч. по ОМС)', 'Собственная лаборатория: базовые анализы за 2 часа'] };
+    }
+
+    function renderCheckupWizard() {
+      const pkg = getCheckupPackage(chkState.gender, chkState.age, chkState.goal);
+      const tEl = document.getElementById('chk-result-title');
+      const bEl = document.getElementById('chk-result-badge');
+      const lEl = document.getElementById('chk-result-list');
+      if (!tEl || !lEl) return;
+      tEl.textContent = pkg.title;
+      if (bEl) bEl.textContent = AGE_LABELS_SITE[chkState.age] || '';
+      lEl.innerHTML = '';
+      pkg.items.forEach(it => {
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-2';
+        const dot = document.createElement('span');
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-[#B9654B] mt-2 shrink-0';
+        const sp = document.createElement('span');
+        sp.textContent = it;
+        li.append(dot, sp);
+        lEl.appendChild(li);
+      });
+    }
+
+    document.querySelectorAll('[data-chk-g]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        chkState.gender = btn.dataset.chkG;
+        document.querySelectorAll('[data-chk-g]').forEach(b => {
+          const act = b.dataset.chkG === chkState.gender;
+          b.className = 'chk-btn px-4 py-2.5 rounded-xl border text-xs font-bold transition ' + (act ? 'bg-[#B9654B] text-white border-[#B9654B]' : 'bg-[#FAF8F3] text-[#45483C] border-[#E2DBC9] hover:border-[#B9654B]');
+        });
+        renderCheckupWizard();
+      });
+    });
+    document.querySelectorAll('[data-chk-a]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        chkState.age = btn.dataset.chkA;
+        document.querySelectorAll('[data-chk-a]').forEach(b => {
+          const act = b.dataset.chkA === chkState.age;
+          b.className = 'chk-btn px-3 py-2.5 rounded-xl border text-xs font-bold transition ' + (act ? 'bg-[#B9654B] text-white border-[#B9654B]' : 'bg-[#FAF8F3] text-[#45483C] border-[#E2DBC9] hover:border-[#B9654B]');
+        });
+        renderCheckupWizard();
+      });
+    });
+    document.querySelectorAll('[data-chk-goal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        chkState.goal = btn.dataset.chkGoal;
+        document.querySelectorAll('[data-chk-goal]').forEach(b => {
+          const act = b.dataset.chkGoal === chkState.goal;
+          b.className = 'chk-btn px-3.5 py-2 rounded-xl border text-xs font-bold transition ' + (act ? 'bg-[#666E4E] text-white border-[#666E4E]' : 'bg-[#FAF8F3] text-[#45483C] border-[#E2DBC9] hover:border-[#666E4E]');
+        });
+        renderCheckupWizard();
+      });
+    });
+    document.getElementById('chk-book-btn')?.addEventListener('click', () => {
+      const pkg = getCheckupPackage(chkState.gender, chkState.age, chkState.goal);
+      openBooking({ service: pkg.title });
+    });
+    renderCheckupWizard();
+
+    // ==================== ПАМЯТКИ ПОДГОТОВКИ (УЗИ, КТ, ФГДС, КОЛОНОСКОПИЯ) ====================
+    const SITE_PREP_GUIDES = {
+      uzi: {
+        title: 'УЗИ брюшной полости и малого таза',
+        service: 'УЗИ диагностика',
+        steps: [
+          { tag: 'За 3 дня', text: 'Исключите газообразующие продукты: капусту, бобовые, свежую выпечку, цельное молоко и газированные напитки.' },
+          { tag: 'За 1 день', text: 'Лёгкий ужин не позднее 19:00. При склонности к метеоризму — препарат по согласованию с врачом.' },
+          { tag: 'Утром в день приёма', text: 'Строго натощак (6–8 часов без еды, без курения и жвачки). Для УЗИ малого таза — 0,5–0,7 л чистой воды за 1 час.' }
+        ],
+        docs: 'С собой: паспорт и предыдущие протоколы УЗИ (если есть).'
+      },
+      ct: {
+        title: 'Компьютерная томография (КТ)',
+        service: 'Компьютерная томография (КТ)',
+        steps: [
+          { tag: 'За 3 дня', text: 'Для КТ с контрастом сдайте анализ крови на креатинин (срок годности результата — 10–14 дней).' },
+          { tag: 'За 1 день', text: 'Пейте достаточно обычной воды; при КТ брюшной полости соблюдайте лёгкую диету без газообразующих продуктов.' },
+          { tag: 'Утром в день приёма', text: 'Для КТ с контрастом не ешьте за 3–4 часа. Перед исследованием снимите металлические украшения и часы.' }
+        ],
+        docs: 'С собой: паспорт, направление (по ОМС — форма 057/у-04, полис, СНИЛС), анализ на креатинин и прошлые снимки.'
+      },
+      fgds: {
+        title: 'ФГДС (гастроскопия)',
+        service: 'ФГДС (эндоскопия)',
+        steps: [
+          { tag: 'За 3 дня', text: 'Исключите алкоголь, острую, копчёную и тяжёлую жирную пищу.' },
+          { tag: 'За 1 день', text: 'Лёгкий ужин до 19:00 (каша на воде, отварная птица или рыба). После 22:00 полностью воздержитесь от еды.' },
+          { tag: 'Утром в день приёма', text: 'Строго натощак: не ешьте и не курите. Если ФГДС проводится во сне (под седацией) — не садитесь за руль в этот день.' }
+        ],
+        docs: 'С собой: паспорт, направление и результаты предыдущей ФГДС (при наличии).'
+      },
+      colono: {
+        title: 'Колоноскопия',
+        service: 'Колоноскопия (эндоскопия)',
+        steps: [
+          { tag: 'За 3 дня', text: 'Бесшлаковая диета: исключите овощи, фрукты, зелень, ягоды, орехи, семечки, чёрный хлеб и крупы. Можно: бульоны, отварное филе, яйца.' },
+          { tag: 'За 1 день', text: 'После 13:00 только прозрачные жидкости; вечером начните приём очищающего препарата строго по схеме врача (2 этапа).' },
+          { tag: 'Утром в день приёма', text: 'Завершите утренний этап препарата за 4 часа до исследования. При седации — не пить за 3 часа и не садиться за руль.' }
+        ],
+        docs: 'С собой: паспорт, сменные носки/бельё, предыдущие заключения эндоскопии (при наличии).'
+      },
+      labs: {
+        title: 'Анализы крови натощак',
+        service: 'Лабораторные анализы',
+        steps: [
+          { tag: 'За 1–2 дня', text: 'Исключите алкоголь, жирную и острую пищу, а также тяжёлые физические нагрузки.' },
+          { tag: 'Вечером накануне', text: 'Лёгкий ужин за 8–12 часов до забора крови (для липидного профиля — не менее 12 часов).' },
+          { tag: 'Утром в день сдачи', text: 'Строго натощак, можно пить только обычную негазированную воду. Не курите за 1 час до анализа.' }
+        ],
+        docs: 'С собой: паспорт и список назначенных анализов (при наличии направления).'
+      }
+    };
+    let activePrepKey = 'uzi';
+
+    function renderPrepGuide(key) {
+      activePrepKey = key;
+      const g = SITE_PREP_GUIDES[key] || SITE_PREP_GUIDES.uzi;
+      const grid = document.getElementById('prep-steps-grid');
+      const docs = document.getElementById('prep-docs-note');
+      if (!grid) return;
+      grid.innerHTML = '';
+      g.steps.forEach((st, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl bg-[#FAF8F3] border border-[#E8E2D5] p-4 space-y-1.5';
+        const tag = document.createElement('div');
+        tag.className = 'text-[11px] font-bold uppercase tracking-wider ' + (idx === 2 ? 'text-[#B9654B]' : 'text-[#666E4E]');
+        tag.textContent = `${idx + 1}. ${st.tag}`;
+        const p = document.createElement('p');
+        p.className = 'text-xs sm:text-sm text-[#45483C] leading-relaxed';
+        p.textContent = st.text;
+        card.append(tag, p);
+        grid.appendChild(card);
+      });
+      if (docs) docs.textContent = g.docs;
+    }
+
+    document.querySelectorAll('[data-prep]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.prep;
+        document.querySelectorAll('[data-prep]').forEach(b => {
+          const act = b.dataset.prep === key;
+          b.className = 'prep-tab px-4 py-2 rounded-xl border text-xs font-bold transition ' + (act ? 'bg-[#666E4E] text-white border-[#666E4E]' : 'bg-[#FAF8F3] text-[#45483C] border-[#E2DBC9] hover:border-[#666E4E]');
+        });
+        renderPrepGuide(key);
+      });
+    });
+
+    document.getElementById('prep-book-btn')?.addEventListener('click', () => {
+      const g = SITE_PREP_GUIDES[activePrepKey] || SITE_PREP_GUIDES.uzi;
+      openBooking({ service: g.service });
+    });
+
+    document.getElementById('prep-print-btn')?.addEventListener('click', () => {
+      const g = SITE_PREP_GUIDES[activePrepKey] || SITE_PREP_GUIDES.uzi;
+      const win = window.open('', '_blank', 'width=800,height=900');
+      if (!win) return;
+      const stepsHtml = g.steps.map((s, i) => `<div style="margin:12px 0;padding:12px 14px;background:#FAF8F3;border:1px solid #E8E2D5;border-radius:10px;"><div style="font-size:12px;font-weight:700;color:#B9654B;text-transform:uppercase;margin-bottom:4px;">${i + 1}. ${s.tag}</div><div style="font-size:14px;color:#2F332A;line-height:1.5;">${s.text}</div></div>`).join('');
+      win.document.write(`<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Памятка: ${g.title}</title></head><body style="font-family:Arial,sans-serif;max-width:680px;margin:28px auto;color:#2F332A;padding:0 16px;"><div style="border-bottom:2px solid #B9654B;padding-bottom:10px;margin-bottom:16px;"><div style="font-size:12px;color:#6F7363;">ООО «Клиника диагностики и лечения на Измайлова» · г. Пенза, ул. Измайлова, 71 · +7 (8412) 23-47-73</div><h1 style="font-size:20px;margin:6px 0 0;">Памятка подготовки: ${g.title}</h1></div>${stepsHtml}<p style="font-size:13px;color:#45483C;margin-top:16px;"><b>${g.docs}</b></p><script>window.onload=function(){window.print();};<\/script></body></html>`);
+      win.document.close();
+    });
+    renderPrepGuide('uzi');
+
+  
+    // ==================== УДАЛЕНИЕ ЗАЯВКИ В ВЕБ-АДМИНКЕ (152-ФЗ) ====================
+    let pendingDeleteBooking = null;
+    function openDeleteBookingModal(booking) {
+      pendingDeleteBooking = booking;
+      const modal = document.getElementById('admin-delete-modal');
+      const desc = document.getElementById('admin-delete-desc');
+      const err = document.getElementById('admin-delete-error');
+      if (err) { err.textContent = ''; err.classList.add('hidden'); }
+      if (desc) {
+        desc.textContent = `Заявка #${booking.id} (${booking.patient_name || 'Пациент'}, ${booking.phone || '—'}) будет удалена из базы данных и резервной копии, а уведомления в Telegram очищены.`;
+      }
+      modal?.classList.remove('hidden');
+    }
+
+    document.getElementById('admin-delete-cancel')?.addEventListener('click', () => {
+      pendingDeleteBooking = null;
+      document.getElementById('admin-delete-modal')?.classList.add('hidden');
+    });
+
+    document.getElementById('admin-delete-confirm')?.addEventListener('click', async () => {
+      if (!pendingDeleteBooking) return;
+      const btn = document.getElementById('admin-delete-confirm');
+      const err = document.getElementById('admin-delete-error');
+      if (btn) btn.disabled = true;
+      try {
+        const res = await fetch(BOT_BASE_URL + '/api/admin/delete', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+          body: JSON.stringify({ booking_id: pendingDeleteBooking.id })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          if (err) { err.textContent = data.error || 'Не удалось удалить заявку.'; err.classList.remove('hidden'); }
+          return;
+        }
+        pendingDeleteBooking = null;
+        document.getElementById('admin-delete-modal')?.classList.add('hidden');
+        await loadAdminBookings();
+      } catch (_) {
+        if (err) { err.textContent = 'Ошибка соединения с сервером.'; err.classList.remove('hidden'); }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+
+    // ==================== УМНЫЙ ФИЛЬТР ОЦЕНКИ ВИЗИТА НА САЙТЕ ====================
+    let selectedSiteReviewStar = 0;
+    document.querySelectorAll('[data-rev-star]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedSiteReviewStar = Number(btn.dataset.revStar || 0);
+        document.querySelectorAll('[data-rev-star]').forEach(b => {
+          const val = Number(b.dataset.revStar || 0);
+          const act = val <= selectedSiteReviewStar;
+          b.className = 'px-3 py-2 rounded-xl border text-xs font-bold transition ' + (
+            act
+              ? (selectedSiteReviewStar >= 4 ? 'bg-[#666E4E] text-white border-[#666E4E]' : 'bg-[#B9654B] text-white border-[#B9654B]')
+              : 'border-[#E2DBC9] bg-[#FAF8F3] text-[#45483C]'
+          );
+        });
+        const highBox = document.getElementById('smart-review-high');
+        const lowForm = document.getElementById('smart-review-low');
+        if (selectedSiteReviewStar >= 4) {
+          highBox?.classList.remove('hidden');
+          lowForm?.classList.add('hidden');
+        } else {
+          highBox?.classList.add('hidden');
+          lowForm?.classList.remove('hidden');
+        }
+      });
+    });
+
+    document.getElementById('smart-review-low')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById('srev-status');
+      const submitBtn = document.getElementById('srev-submit');
+      const name = (document.getElementById('srev-name')?.value || '').trim();
+      const phone = (document.getElementById('srev-phone')?.value || '').trim();
+      const comment = (document.getElementById('srev-text')?.value || '').trim();
+      const consent = Boolean(document.getElementById('srev-consent')?.checked);
+      if (!name || !phone || !comment || !consent) return;
+      if (submitBtn) submitBtn.disabled = true;
+      if (statusEl) statusEl.textContent = 'Отправляем руководству...';
+      try {
+        const res = await fetch(BOT_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            direction: `Обратная связь руководству (оценка ${selectedSiteReviewStar}/5)`,
+            preferred_time: 'Обратная связь по качеству',
+            patient_name: name,
+            phone,
+            comment,
+            consent: true
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          if (statusEl) statusEl.textContent = '✅ Спасибо! Сообщение передано лично руководству клиники.';
+          e.target.reset();
+        } else {
+          if (statusEl) statusEl.textContent = '⚠️ ' + (data.error || 'Не удалось отправить. Позвоните: +7 (8412) 23-47-73');
+        }
+      } catch (_) {
+        if (statusEl) statusEl.textContent = '⚠️ Ошибка соединения. Позвоните: +7 (8412) 23-47-73';
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+
+  
+    // ==================== СТРАНИЦА ОТЗЫВОВ: ЗАГРУЗКА И ПУБЛИКАЦИЯ ====================
+    let pubReviewRating = 5;
+    document.querySelectorAll('[data-pub-star]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        pubReviewRating = Number(btn.dataset.pubStar || 5);
+        document.querySelectorAll('[data-pub-star]').forEach(b => {
+          const v = Number(b.dataset.pubStar || 0);
+          const act = v <= pubReviewRating;
+          b.className = 'px-3 py-2 rounded-xl border text-xs font-bold transition ' + (
+            act ? 'border-[#666E4E] bg-[#666E4E] text-white' : 'border-[#E2DBC9] bg-[#FAF8F3] text-[#45483C]'
+          );
+        });
+      });
+    });
+
+    async function loadPublicSiteReviews() {
+      const box = document.getElementById('site-reviews-list');
+      const cnt = document.getElementById('site-reviews-count');
+      if (!box) return;
+      try {
+        const res = await fetch(BOT_BASE_URL + '/api/reviews');
+        const data = await res.json();
+        const items = (data && data.ok && Array.isArray(data.reviews)) ? data.reviews : [];
+        if (cnt) cnt.textContent = items.length ? `Опубликовано: ${items.length}` : 'Пока нет отзывов';
+        box.innerHTML = '';
+        if (!items.length) {
+          const empty = document.createElement('div');
+          empty.className = 'bg-[#FFFEFB] border border-[#E8E2D5] soft-shadow rounded-2xl p-6 text-center text-xs sm:text-sm text-[#6F7363]';
+          empty.textContent = 'Станьте первым, кто оставит отзыв прямо на сайте клиники — или посмотрите 960+ отзывов в ленте Яндекс Карт выше.';
+          box.appendChild(empty);
+          return;
+        }
+        items.forEach(r => {
+          const card = document.createElement('div');
+          card.className = 'bg-[#FFFEFB] border border-[#E8E2D5] soft-shadow rounded-2xl p-5 space-y-2';
+          const top = document.createElement('div');
+          top.className = 'flex flex-wrap items-center justify-between gap-2';
+          const left = document.createElement('div');
+          left.className = 'flex items-center gap-2';
+          const nm = document.createElement('span');
+          nm.className = 'font-display font-extrabold text-sm text-[#45483C]';
+          nm.textContent = r.author_name || 'Пациент';
+          const stars = document.createElement('span');
+          stars.className = 'px-2 py-0.5 rounded-md bg-[#FDF3EB] text-[#B9654B] text-xs font-bold';
+          stars.textContent = '★'.repeat(Math.max(1, Math.min(5, Number(r.rating || 5))));
+          left.append(nm, stars);
+          const dt = document.createElement('span');
+          dt.className = 'text-[11px] text-[#8E9281]';
+          dt.textContent = r.created_at || '';
+          top.append(left, dt);
+          card.appendChild(top);
+          if (r.doctor_or_service) {
+            const doc = document.createElement('div');
+            doc.className = 'text-xs font-semibold text-[#666E4E]';
+            doc.textContent = r.doctor_or_service;
+            card.appendChild(doc);
+          }
+          const txt = document.createElement('p');
+          txt.className = 'text-xs sm:text-sm text-[#45483C] leading-relaxed whitespace-pre-line';
+          txt.textContent = r.text || '';
+          card.appendChild(txt);
+          box.appendChild(card);
+        });
+      } catch (_) {
+        if (cnt) cnt.textContent = '';
+      }
+    }
+
+    document.getElementById('pub-review-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('pub-rev-submit');
+      const msg = document.getElementById('pub-rev-msg');
+      const author_name = (document.getElementById('pub-rev-name')?.value || '').trim();
+      const doctor_or_service = (document.getElementById('pub-rev-doc')?.value || '').trim();
+      const text = (document.getElementById('pub-rev-text')?.value || '').trim();
+      const consent = Boolean(document.getElementById('pub-rev-consent')?.checked);
+      if (btn) btn.disabled = true;
+      if (msg) { msg.classList.add('hidden'); msg.textContent = ''; }
+      try {
+        const res = await fetch(BOT_BASE_URL + '/api/reviews', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ author_name, doctor_or_service, rating: pubReviewRating, text, consent })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (msg) {
+          msg.classList.remove('hidden');
+          if (res.ok && data.ok) {
+            msg.className = 'text-xs font-semibold rounded-xl px-3.5 py-2.5 bg-[#F2F4EC] text-[#666E4E] border border-[#D9DEC9]';
+            msg.textContent = '✅ ' + (data.message || 'Отзыв отправлен на модерацию!');
+            e.target.reset();
+          } else {
+            msg.className = 'text-xs font-semibold rounded-xl px-3.5 py-2.5 bg-rose-50 text-rose-700 border border-rose-200';
+            msg.textContent = '⚠️ ' + (data.error || 'Не удалось отправить отзыв.');
+          }
+        }
+      } catch (_) {
+        if (msg) {
+          msg.classList.remove('hidden');
+          msg.className = 'text-xs font-semibold rounded-xl px-3.5 py-2.5 bg-rose-50 text-rose-700 border border-rose-200';
+          msg.textContent = '⚠️ Ошибка соединения с сервером.';
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+
+    async function loadAdminReviews() {
+      const box = document.getElementById('admin-reviews-list');
+      const cnt = document.getElementById('admin-reviews-count');
+      if (!box) return;
+      try {
+        const res = await fetch(BOT_BASE_URL + '/api/admin/reviews', { credentials: 'include' });
+        if (!res.ok) return;
+        const data = await res.json();
+        const items = (data && data.ok && Array.isArray(data.reviews)) ? data.reviews : [];
+        if (cnt) cnt.textContent = `Всего: ${items.length}`;
+        box.innerHTML = '';
+        if (!items.length) {
+          const empty = document.createElement('div');
+          empty.className = 'bg-[#FFFEFB] border border-[#E8E2D5] rounded-2xl p-5 text-xs text-[#6F7363]';
+          empty.textContent = 'Отзывов с сайта пока нет.';
+          box.appendChild(empty);
+          return;
+        }
+        items.forEach(r => {
+          const card = document.createElement('div');
+          card.className = 'bg-[#FFFEFB] border border-[#E8E2D5] soft-shadow rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3';
+          const info = document.createElement('div');
+          info.className = 'space-y-1 text-xs sm:text-sm min-w-0';
+          const head = document.createElement('div');
+          head.className = 'flex flex-wrap items-center gap-2';
+          const badge = document.createElement('span');
+          const isPending = r.status === 'pending';
+          badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold border ' + (
+            isPending ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-[#F2F4EC] text-[#666E4E] border-[#D9DEC9]'
+          );
+          badge.textContent = isPending ? '⏳ На модерации' : '✅ Опубликован';
+          const nm = document.createElement('span');
+          nm.className = 'font-bold text-[#45483C]';
+          nm.textContent = `#${r.id} ${r.author_name || 'Пациент'} (${r.rating || 5} ★)`;
+          const dt = document.createElement('span');
+          dt.className = 'text-[11px] text-[#8E9281]';
+          dt.textContent = r.created_at || '';
+          head.append(badge, nm, dt);
+          const body = document.createElement('div');
+          body.className = 'text-xs text-[#5D6152] break-words';
+          body.textContent = (r.doctor_or_service ? `[${r.doctor_or_service}] ` : '') + (r.text || '');
+          info.append(head, body);
+
+          const acts = document.createElement('div');
+          acts.className = 'flex flex-wrap gap-2 shrink-0';
+          if (isPending) {
+            const okBtn = document.createElement('button');
+            okBtn.type = 'button';
+            okBtn.className = 'px-3 py-2 rounded-xl border border-[#D9DEC9] bg-[#F2F4EC] hover:bg-[#E6E9DC] text-[#666E4E] text-xs font-bold transition';
+            okBtn.textContent = '✅ Опубликовать';
+            okBtn.addEventListener('click', () => moderateAdminReview(r.id, 'approve'));
+            acts.appendChild(okBtn);
+          }
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition';
+          delBtn.textContent = '🗑 Удалить';
+          delBtn.addEventListener('click', () => moderateAdminReview(r.id, 'delete'));
+          acts.appendChild(delBtn);
+
+          card.append(info, acts);
+          box.appendChild(card);
+        });
+      } catch (_) {}
+    }
+
+    async function moderateAdminReview(reviewId, action) {
+      try {
+        const res = await fetch(BOT_BASE_URL + '/api/admin/reviews/moderate', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+          body: JSON.stringify({ review_id: reviewId, action })
+        });
+        if (res.ok) {
+          await loadAdminReviews();
+          showToast(action === 'approve' ? 'Отзыв опубликован на сайте' : 'Отзыв удалён');
+        }
+      } catch (_) {}
+    }
+
+  
+    // ==================== ВКЛАДКИ НА ГЛАВНОЙ (ЧЕК-АП | ПАМЯТКИ) ====================
+    document.querySelectorAll('[data-home-tool]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.homeTool;
+        document.querySelectorAll('[data-home-tool]').forEach(b => {
+          const act = b.dataset.homeTool === key;
+          b.className = 'flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-bold transition ' + (
+            act ? 'bg-[#B9654B] text-white shadow-xs' : 'text-[#5D6152] hover:text-[#45483C]'
+          );
+        });
+        document.getElementById('home-tool-checkup')?.classList.toggle('hidden', key !== 'checkup');
+        document.getElementById('home-tool-prep')?.classList.toggle('hidden', key !== 'prep');
+      });
+    });
+
+    // ==================== 4 ВКЛАДКИ РАЗДЕЛА «ОТЗЫВЫ» (ЛЕНИВАЯ ЗАГРУЗКА IFRAME БЕЗ ПРЫЖКОВ) ====================
+    let activeReviewsTab = 'yandex';
+    function activateReviewsTab(tabKey) {
+      activeReviewsTab = tabKey || 'yandex';
+      document.querySelectorAll('[data-revtab]').forEach(btn => {
+        const act = btn.dataset.revtab === activeReviewsTab;
+        btn.className = 'revtab-btn flex-1 min-w-[140px] px-4 py-2.5 rounded-xl text-xs font-bold transition ' + (
+          act ? 'bg-[#B9654B] text-white' : 'text-[#5D6152] hover:bg-[#FAF8F3]'
+        );
+      });
+      ['yandex', 'google', 'site', 'rate'].forEach(k => {
+        document.getElementById('revpanel-' + k)?.classList.toggle('hidden', k !== activeReviewsTab);
+      });
+      if (activeReviewsTab === 'yandex') {
+        const yFrame = document.getElementById('yandex-reviews-iframe');
+        if (yFrame && !yFrame.getAttribute('src') && yFrame.dataset.src) {
+          yFrame.setAttribute('src', yFrame.dataset.src);
+        }
+      } else if (activeReviewsTab === 'google') {
+        const gFrame = document.getElementById('google-maps-iframe');
+        if (gFrame && !gFrame.getAttribute('src') && gFrame.dataset.src) {
+          gFrame.setAttribute('src', gFrame.dataset.src);
+        }
+      } else if (activeReviewsTab === 'site') {
+        loadPublicSiteReviews();
+      }
+    }
+
+    function openReviewsTab(tabKey) {
+      activeReviewsTab = tabKey || 'yandex';
+      if (getRouteFromHash() === 'reviews') {
+        activateReviewsTab(activeReviewsTab);
+      } else {
+        window.location.hash = '#/reviews';
+      }
+    }
+
+    document.querySelectorAll('[data-revtab]').forEach(btn => {
+      btn.addEventListener('click', () => activateReviewsTab(btn.dataset.revtab));
+    });
+
   </script>
 </body>
 </html>
